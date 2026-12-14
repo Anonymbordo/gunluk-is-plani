@@ -134,7 +134,12 @@ def main():
     model_info()
 
     t0 = time.perf_counter()
-    model = SentenceTransformer(BILGE_MODEL_ID, trust_remote_code=True, model_kwargs={"dtype": dtype})
+    # Ağırlıkları doğrudan GPU'ya yükle: Windows'ta önce RAM'e eşleme yapınca küçük disk belleği
+    # dosyasıyla "os error 1455" alınabiliyor.
+    mkw = {"dtype": dtype, "low_cpu_mem_usage": True}
+    if cuda:
+        mkw["device_map"] = "cuda"
+    model = SentenceTransformer(BILGE_MODEL_ID, trust_remote_code=True, model_kwargs=mkw)
     if cuda:
         torch.cuda.synchronize()
     manifest["load_seconds"] = round(time.perf_counter() - t0, 2)
@@ -266,7 +271,11 @@ def main():
             if not base:
                 raise RuntimeError("Model kartında base_model alanı yok; temel model kimliği doğrulanamadı.")
             btok = AutoTokenizer.from_pretrained(base, trust_remote_code=True)
-            bmodel = AutoModel.from_pretrained(base, trust_remote_code=True, dtype=dtype).to(model.device).eval()
+            kw = {"device_map": "cuda"} if cuda else {}
+            bmodel = AutoModel.from_pretrained(base, trust_remote_code=True, dtype=dtype,
+                                               low_cpu_mem_usage=True, **kw).eval()
+            if not cuda:
+                bmodel = bmodel.to(model.device)
             out = []
             with torch.inference_mode():
                 for text in masked:
@@ -281,6 +290,8 @@ def main():
             except Exception:
                 pass
             del bmodel
+            if cuda:
+                torch.cuda.empty_cache()
         base_model()
 
     np.savez_compressed(OUT_EMB / "bilge_layers.npz", **layers)
