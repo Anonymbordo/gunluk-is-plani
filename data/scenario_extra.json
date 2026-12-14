@@ -1,0 +1,11 @@
+{
+  "_aciklama": "Yalnızca doğrulama içindir (scripts/evaluate.py senaryo kontrolleri). Uygulamanın gelen kutusunda görünmez. 'Sonradan gelen alakasız, tarihli e-posta kartı değiştirmemeli' kontrolü için.",
+  "emails": [
+    {"id": "x1", "sent_at": "2026-12-15T09:05:00+03:00", "from_name": "Serkan Aktaş", "from_email": "serkan.aktas@atlas.example", "department": "Depo ve Lojistik",
+     "subject": "Tedarikçi B sipariş saati",
+     "body": "Tedarikçi B'nin SAS-2026-0418 numaralı siparişi için son onay saatini bugün 11.00'e çektik."},
+    {"id": "x2", "sent_at": "2026-12-15T09:10:00+03:00", "from_name": "Gizem Şahin", "from_email": "gizem.sahin@atlas.example", "department": "İnsan Kaynakları",
+     "subject": "Servis saati güncellemesi",
+     "body": "Personel servisleri için son saat artık 18.15. Lütfen kartlarınızı yanınızda bulundurun."}
+  ]
+}

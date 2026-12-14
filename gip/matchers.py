@@ -68,8 +68,10 @@ class BilgeMatcher:
     label = "BİLGE · Bilge-embedding-1B"
     prompt_name = os.environ.get("GIP_BILGE_PROMPT", "sts")
 
-    def __init__(self):
+    def __init__(self, prompt: str | None = None):
         self._model = None
+        if prompt:
+            self.prompt_name = prompt
 
     def load(self):
         if self._model is not None:
@@ -114,3 +116,53 @@ class BilgeMatcher:
 
 def make_matcher(key: str):
     return {"bm25": BM25Matcher, "bilge": BilgeMatcher}[key]()
+
+
+# ---------------------------------------------------------------- önceden hesaplanmış BİLGE vektörleri
+VECTORS_FILE = Path(__file__).resolve().parent.parent / "results" / "embeddings" / "bilge_vectors.npz"
+
+
+def text_sha(email: dict, masked: bool = True) -> str:
+    text = match_text(email) if masked else f"{email['subject']}. {email['body']}"
+    return hashlib.sha1(text.encode("utf-8")).hexdigest()
+
+
+class PrecomputedBilge:
+    """scripts/extract_bilge.py'nin GPU'da ürettiği gerçek BİLGE vektörlerini kullanır.
+
+    Vektörler yalnızca aynı metinler için geçerlidir: her e-postanın maskeli metninin SHA-1 özeti
+    dosyadakiyle eşleşmezse hata verir (yanlış ya da eski vektörle skor üretilmez).
+    Böylece demo ve değerlendirme GPU'suz makinede de gerçek BİLGE skorlarıyla çalışır.
+    """
+
+    key = "bilge"
+    label = "BİLGE · Bilge-embedding-1B (önceden hesaplanmış)"
+
+    def __init__(self, prompt: str = "clustering", variant: str = "masked", path: Path | None = None):
+        import numpy as np
+
+        path = path or VECTORS_FILE
+        if not path.exists():
+            raise BilgeUnavailable(f"Önceden hesaplanmış vektör yok: {path.name}")
+        data = np.load(path, allow_pickle=False)
+        key = f"{variant}__{prompt}"
+        if key not in data.files:
+            raise BilgeUnavailable(f"Vektör dosyasında '{key}' yok")
+        ids = [str(i) for i in data["ids"]]
+        shas = [str(h) for h in data[f"{variant}__sha"]]
+        self.prompt, self.variant = prompt, variant
+        self._vec = dict(zip(ids, data[key].astype("float32")))
+        self._sha = dict(zip(ids, shas))
+
+    def covers(self, emails: list[dict]) -> bool:
+        return all(self._sha.get(e["id"]) == text_sha(e, self.variant == "masked") for e in emails)
+
+    def prepare(self, emails: list[dict]) -> None:
+        bad = [e["id"] for e in emails
+               if self._sha.get(e["id"]) != text_sha(e, self.variant == "masked")]
+        if bad:
+            raise BilgeUnavailable(f"Vektörler bu metinlerle eşleşmiyor: {', '.join(bad[:5])}")
+        self.vec = {e["id"]: self._vec[e["id"]] for e in emails}
+
+    def sim(self, a: str, b: str) -> float:
+        return float(self.vec[a] @ self.vec[b])

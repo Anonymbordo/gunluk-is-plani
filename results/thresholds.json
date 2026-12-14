@@ -1,6 +1,8 @@
 {
   "bm25": {
-    "threshold": 0.2224,
+    "threshold": 0.253975,
+    "prompt": null,
+    "linkage": "single",
     "dev_f1": 0.8,
     "tuned_on": "dev"
   }

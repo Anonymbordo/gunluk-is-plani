@@ -76,11 +76,32 @@ def test_no_deadline_and_unrelated_late_email():
 
 
 def test_change_without_source_support_is_not_applied():
+    """Kural kapalıyken aynı karta düşen, değişiklik ifadesi olmayan yeni tarih uygulanmaz."""
     e = dict(BY_ID["e09"], id="y1", sent_at="2026-12-15T08:55:00+03:00",
              body="Tedarikçi B'nin teklifini bugün 17.00'ye kadar onaylayabilir misin?")
-    _, jobs = run_pipeline([BY_ID["e09"], e], type("M", (OracleMatcher,), {"sim": lambda s, a, b: 1.0})(), 0.5, T1)
+    always = type("M", (OracleMatcher,), {"sim": lambda s, a, b: 1.0})()
+    _, jobs = run_pipeline([BY_ID["e09"], e], always, 0.5, T1, request_rule=False)
     j = jobs[0]
     assert j.deadline.clock() == "16.00" and [c.clock() for c in j.conflicts] == ["17.00"]
+
+
+def test_separate_dated_request_starts_new_job():
+    """Kartta son tarihli istek varken, değişiklik bildirmeyen yeni son tarihli istek ayrı iştir."""
+    always = type("M", (OracleMatcher,), {"sim": lambda s, a, b: 1.0})()
+    g = group_emails([BY_ID["e01"], BY_ID["e09"]], always, 0.5)
+    assert len(g.groups) == 2
+    assert g.links["e09"].blocked == [("e01", "ayrı son tarihli istek")]
+    g = group_emails([BY_ID["e09"], BY_ID["e28"]], always, 0.5)  # değişiklik bildiren e-posta katılır
+    assert len(g.groups) == 1
+
+
+def test_linkage_average_resists_chaining():
+    sims = {frozenset(("a", "b")): 0.9, frozenset(("b", "c")): 0.9, frozenset(("a", "c")): 0.1}
+    M = type("M", (OracleMatcher,), {"prepare": lambda s, e: None,
+                                     "sim": lambda s, x, y: sims[frozenset((x, y))]})()
+    es = [dict(BY_ID["e04"], id=i, sent_at=f"2026-12-15T08:0{k}:00+03:00") for k, i in enumerate("abc")]
+    assert len(group_emails(es, M, 0.6, linkage="single").groups) == 1
+    assert len(group_emails(es, M, 0.6, linkage="average").groups) == 2
 
 
 def test_bm25_does_not_merge_different_order():

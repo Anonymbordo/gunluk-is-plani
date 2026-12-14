@@ -1,6 +1,6 @@
 # LinkedIn paylaşım taslağı
 
-> Yalnızca ölçülmüş sonuçlar kullanıldı. BİLGE sonucu henüz ölçülmediği için o bölüm boş bırakıldı. BİLGE değerlendirmesini çalıştırdıktan sonra `results/bilge_report.md` dosyasındaki sayılarla doldurun.
+> Yalnızca ölçülmüş sonuçlar kullanıldı. Carousel sayfaları: `docs/linkedin/carousel.pdf` (scripts/run_all.ps1 üretir). BİLGE sonucu henüz ölçülmediği için o bölüm boş bırakıldı. BİLGE değerlendirmesini çalıştırdıktan sonra `results/bilge_report.md` dosyasındaki sayılarla doldurun.
 
 ---
 
@@ -18,7 +18,7 @@ Nasıl çalışıyor:
 • "13.00'te takip et" gibi öneriler e-postadan gelmediği için ayrı etiketle gösteriliyor.
 
 Karşılaştırma (28 kurgusal e-posta, küçük bir veri seti; eşik dev setinde ayarlandı, sonuçlar ayrı test setinde):
-• BM25 (kelime tabanlı): precision 1.00, recall 0.43, F1 0.60. Ana senaryodaki üç e-postayı birleştiremedi: "Teklif değerlendirmesi" ile "Eksik revizyon" arasında ortak kelime neredeyse yok.
+• BM25 (kelime tabanlı): precision 1.00, recall 0.29, F1 0.44. Ana senaryodaki üç e-postayı birleştiremedi: "Teklif değerlendirmesi" ile "Eksik revizyon" arasında neredeyse ortak kelime yok.
 • BİLGE: [ölçüm sonrası doldurulacak]
 
 [Demo videosu]

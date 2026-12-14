@@ -1,133 +1,116 @@
 # Günlük İş Planı
 
-Türkçe iş e-postalarından yöneticinin günlük iş planını çıkaran Streamlit prototipi. Sabah gelen kutusunu açan yöneticiye üç soru üzerinden cevap verir:
+**Demo** · [Teknik analiz](docs/teknik_analiz.md) · [BİLGE'yi kendi projende kullan](docs/bilge_kullanim_rehberi.md) · [Kendi Gmail e-postalarınla (MCP)](docs/gmail_mcp.md)
+
+Türkçe iş e-postalarından yöneticinin günlük iş planını çıkaran Streamlit prototipi. Sabah gelen kutusunu açan yöneticiye üç soruyla cevap verir:
 
 - **Bugün** hangi işleri yapmam veya onaylamam gerekiyor?
 - Hangi işler başkasından gelecek bir **yanıta bağlı**?
 - Hangi işlerin **son tarihi** yeni bir e-postayla değişti?
 
-Farklı göndericilerden ve farklı konu başlıklarıyla gelen ama aynı işe ait e-postalar, [BİLGE embedding modeli](https://huggingface.co/BILGEM-AI/Bilge-embedding-1B) ile anlamsal olarak eşleştirilir. İşin sahibi, son tarih, bağımlılık ve durum gibi alanlar ise ayrı bir aşamada, kaynak cümleden kural tabanlı olarak çıkarılır. Her alan, dayandığı e-postayı ve cümleyi gösterir.
+Farklı kişilerden ve farklı konu başlıklarıyla gelen ama aynı işe ait e-postalar [BİLGE embedding modeli](https://huggingface.co/BILGEM-AI/Bilge-embedding-1B) (TÜBİTAK BİLGEM) ile anlamsal olarak eşleştirilir. İşin sahibi, son tarih, bağımlılık ve durum ayrı bir aşamada kaynak cümleden kural tabanlı çıkarılır; kartta her bilginin dayandığı e-posta ve cümle görünür.
 
-> **Durum (bu sürüm):** Uygulama, değerlendirme ve testler BM25 moduyla çalıştırıldı ve doğrulandı. BİLGE modu kodda hazır, ancak geliştirme ortamından Hugging Face'e erişim yoktu. Bu yüzden **BİLGE için hiçbir skor üretilmedi**. BİLGE'yi çalıştırmak için aşağıdaki "BİLGE ile çalıştırma" bölümüne bakın.
+Projenin ikinci yarısı BİLGE'nin içini açan bir **teknik analizdir**: tokenizer'ın Türkçe'yi nasıl böldüğü, havuzlama, katman katman anlam, istemler, embedding uzayının geometrisi ve kümeleme. Deneyler, *Hands-On Large Language Models* (Bölüm 1–5) kavramları üzerine kuruludur.
 
-![Başlangıç](docs/screenshots/uitest_1280x720_1_baslangic.png)
+> Sonuçlar 28 e-postalık **küçük ve kurgusal** bir veri setine dayanır (dev 13 / test 15). Eğilim gösterir, genelleme iddiası taşımaz.
 
-*Ekran görüntüleri arayüz testi modunda alınmıştır (kırmızı "UI TESTİ" etiketi): bu modda eşleştirme etiketlerden yapılır ve yalnızca kart akışını ve yerleşimi doğrulamak içindir. Gerçek BM25 modunun ekran görüntüleri `docs/screenshots/bm25_*` dosyalarındadır.*
+## Hızlı başlangıç
 
-## Kurulum
-
-```bash
-python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
+```powershell
+python -m venv .venv; .venv\Scripts\activate          # macOS/Linux: source .venv/bin/activate
 pip install -r requirements.txt
 streamlit run app.py
 ```
 
-Tarayıcıda `http://localhost:8501` açılır. BİLGE kurulu ya da erişilebilir değilse uygulama, ekranda açıkça **"BM25 · kelime tabanlı mod"** yazarak çalışır.
+- **Ana sayfa:** kurgusal demo günü (15 Aralık 2026, Europe/Istanbul). Repodaki `results/embeddings/` vektörleri GPU'da BİLGE ile üretildiği için demo **GPU'suz makinede de gerçek BİLGE skorlarıyla** açılır; her e-postanın metni SHA-1 ile kontrol edilir, metin değişmişse vektör kullanılmaz.
+- **BİLGE Laboratuvarı** (`/BILGE_Laboratuvari`): iki metnin benzerliği, tokenizer karşılaştırması, analiz grafikleri. Canlı model gerekir.
+- **Gmail İş Planı** (`/Gmail_Is_Plani`): kendi e-postaların, son Gmail MCP aktarımından. Ayrıntı: [docs/gmail_mcp.md](docs/gmail_mcp.md).
 
-### BİLGE ile çalıştırma
+Yöntem sırası: GPU'da üretilmiş BİLGE vektörleri → canlı BİLGE modeli → BM25. Üst bantta aktif yöntem, istem, bağlantı türü ve eşik yazar. "BİLGE ile eşleştirildi" yalnızca BİLGE gerçekten kullanıldığında görünür. `GIP_MATCHER=bm25` karşılaştırma yöntemini zorlar.
 
-Model kapılıdır (gated): Hugging Face'te giriş yapıp lisansı ve kabul edilebilir kullanım koşullarını onaylamanız gerekir.
+## BİLGE ile tüm deneyleri yeniden üretme
 
-```bash
-pip install -r requirements-bilge.txt     # torch>=2.5.0, transformers>=4.57.1, sentence-transformers>=5.0.0
-hf auth login                             # token'ı repoya YAZMAYIN; HF önbelleğinde kalır
-python scripts/evaluate.py --method all   # eşiği dev setinde ayarlar, test sonuçlarını yazar
-streamlit run app.py                      # GIP_MATCHER=auto (varsayılan) BİLGE'yi dener
+Model kapılıdır: Hugging Face'te lisansı ve kullanım koşullarını kabul et, sonra:
+
+```powershell
+pip install -r requirements-analysis.txt   # torch>=2.5.0, transformers>=4.57.1, sentence-transformers>=5.0.0 + analiz
+hf auth login                              # token'ı repoya yazma
+powershell -ExecutionPolicy Bypass -File scripts\run_all.ps1     # macOS/Linux: ./scripts/run_all.sh
 ```
 
-- `GIP_MATCHER=bilge|bm25|auto` yöntem seçer. `auto`, BİLGE yüklenemezse BM25'e düşer ve nedenini üst banttaki "?" simgesinde gösterir.
-- CPU'da bfloat16 yavaşsa: `GIP_BILGE_DTYPE=float32`.
-- Embedding'ler `.cache/` altında önbelleğe alınır. Model ağırlıkları repoya eklenmez.
+| Adım | Betik | GPU | Çıktı |
+|---|---|---|---|
+| 1 | `scripts/extract_bilge.py` | evet | `results/embeddings/*.npz`, `results/extract/tokenizers.json`, `results/manifest.json` |
+| 2 | `scripts/evaluate.py` | hayır | `results/{bilge,bm25}_report.{md,json}`, `results/thresholds.json` |
+| 3 | `scripts/experiments/run_experiments.py` | hayır | `docs/teknik_analiz.md`, `docs/figures/*.png`, `results/experiments.json` |
+| 4 | `scripts/experiments/linkedin.py` | hayır | `docs/linkedin/*.png` (1080×1350), `docs/linkedin/carousel.pdf` |
+| 5 | `pytest -q` | hayır | testler |
 
-**Model kartına göre kullanım:** `SentenceTransformer("BILGEM-AI/Bilge-embedding-1B", trust_remote_code=True, model_kwargs={"dtype": torch.bfloat16})`, ortalama havuzlama ve L2 normalizasyonu. Kart, sorgular için `query`, belgeler için istemsiz `document` ile birlikte `sts`, `classification` ve `clustering` istemlerini de listeler. E-posta–e-posta eşleştirmesi simetrik bir benzerlik görevi olduğu için iki tarafta da `prompt_name="sts"` kullanılır. Skor kosinüs benzerliğidir. `GIP_BILGE_PROMPT=clustering` ile değiştirilebilir. Bu seçim BİLGE erişimi olmadan doğrulanamadı.
+GPU'suz makinede 2–5. adımlar: `scripts\run_all.ps1 -SkipGpu`. Ekran kontrolü de istenirse `-Screenshots`.
 
 ## Nasıl çalışır
 
 ```
-e-posta ─► alan çıkarımı (gip/extract.py)      istek · son tarih · değişiklik · bağımlılık · kanıt cümlesi
-       └─► eşleştirme (gip/matchers.py)        BİLGE kosinüs  |  BM25 (karşılaştırma)
-              + metadata kuralları (gip/engine.py, iki yönteme de aynı)
+e-posta ─► alan çıkarımı (gip/extract.py)     istek · son tarih · değişiklik · bağımlılık · kanıt cümlesi
+       └─► eşleştirme (gip/matchers.py)       BİLGE kosinüs  |  BM25 (karşılaştırma)
+              + kurallar (gip/engine.py, iki yönteme de aynı)
                  · aynı sipariş/talep no → birleştir · farklı no → ayrı tut
-                 · farklı firma → ayrı tut
-                 · firma adı ve numaralar eşleştirme metninden maskelenir:
-                   aynı firmanın geçmesi tek başına birleştirmeye yetmez
-       └─► iş kartı (gip/engine.py)            güncel/önceki son saat, durum, beklenen belge, önerilen takip
+                 · farklı firma → ayrı tut; firma adı ve numaralar eşleştirme metninden maskelenir
+                 · kartta son tarihli bir istek varken, değişiklik bildirmeden yeni son tarihli
+                   istek getiren e-posta ayrı iştir
+                 · bağlantı türü (single / average / complete) ve eşik dev setinde seçilir
+       └─► iş kartı                           güncel/önceki son saat, durum, beklenen belge, önerilen takip
 ```
 
-- **Son tarih değişikliği** yalnızca kaynak cümle bunu destekliyorsa uygulanır ("çektik", "ertelendi", "artık" + son saat ifadesi). Değişiklik ifadesi olmayan farklı bir tarih karta uygulanmaz, "uygulanmadı" olarak kanıtlarda listelenir.
-- **Belirsiz eşleşmeler** ("İncelenecek eşleşmeler") ve **hiçbir işe bağlanamayan son saat değişiklikleri** arayüzde incelemeye açılır. Kullanıcı birleştirme ya da ayrı tutma kararını verebilir.
-- **Önerilen takip** e-postadan gelmez: açık bağımlılığı olan ve bugün saatli son tarihi olan işlerde, son saatten 1 saat önce önerilir ve ayrı etiketle gösterilir.
-- Girdi e-postalarında beklenen sonuç ya da grup kimliği yoktur. Etiketler yalnızca `data/labels/gold_groups.json` içindedir ve uygulama bu dosyayı okumaz (tek istisna, aşağıdaki arayüz testi modudur).
+- **Son tarih değişikliği** yalnızca kaynak cümle destekliyorsa uygulanır ("çektik", "ertelendi", "artık" + son saat ifadesi). Desteklemeyen farklı tarih kanıtlarda "uygulanmadı" olarak görünür.
+- **Belirsiz eşleşmeler** ve **bağlanamayan son saat değişiklikleri** arayüzde incelemeye açılır; kullanıcı birleştir/ayrı tut kararını verebilir.
+- **Önerilen takip** e-postadan gelmez; açık bağımlılığı ve bugün saatli son tarihi olan işlerde son saatten 1 saat önce önerilir ve ayrı etiketle gösterilir.
+- Girdi e-postalarında beklenen sonuç ya da grup kimliği yoktur. Etiketler yalnızca `data/labels/gold_groups.json` içindedir; uygulama bu dosyayı okumaz (tek istisna, kırmızı etiketli `GIP_UI_TEST=1` arayüz testi modu).
+
+## Değerlendirme protokolü
+
+- Etiketli gruplar **dev** (13 e-posta) ve **test** (15 e-posta) olarak ayrıldı; aynı işin e-postaları iki sete dağılmaz.
+- Her aday ayar (BİLGE: istem × bağlantı türü; BM25: bağlantı türü) için eşik **yalnızca dev'de** seçilir: en yüksek çift F1'ini veren en geniş eşik platosunun ortası.
+- Adaylar arasında da yalnızca dev'e bakılır: önce dev F1, eşitlikte daha geniş plato (eşiğe daha az duyarlı ayar), sonra sabit sıra.
+- Test yalnızca kilitlenen ayarla raporlanır; diğer adayların test sonuçları ayrı bir **ablasyon** tablosundadır.
+- **Şeffaflık notu:** "ayrı son tarihli istek" kuralı ve eşitlikte plato genişliği kuralı, BİLGE'nin ilk koşusunda test ablasyonu ve demo hataları görüldükten sonra eklendi. Bu yüzden test sayıları tamamen bağımsız bir tahmin değildir; bağımsız doğrulama için yeni, kör yazılmış bir test seti gerekir.
+
+## Ölçülen sonuçlar
+
+Sayılar `results/bilge_report.md` ve `results/bm25_report.md` dosyalarındadır ve `run_all` her çalıştığında yeniden üretilir. Ayrıntılı deneyler: [docs/teknik_analiz.md](docs/teknik_analiz.md).
+
+<!-- SONUCLAR -->
+| Yöntem | Seçilen ayar (dev) | Test P | Test R | Test F1 | Senaryo kontrolleri |
+|---|---|---|---|---|---|
+| BİLGE (Bilge-embedding-1B) | `run_all.ps1` sonrası dolacak | | | | |
+| BM25 (konu + gövde, F5 kökleme) | single bağlantı, eşik 0.254 | 1.00 | 0.29 | 0.44 | 4/11 |
+<!-- /SONUCLAR -->
+
+## Demo kaydı (30–45 sn)
+
+`streamlit run app.py`, tarayıcıyı 1280×720 ya da 1920×1080 tam ekran aç; üst bantta **"Eşleştirme: BİLGE"** yazdığını kontrol et.
+
+1. Açılış: kartta **16.00** ve **"Revize teklif bekleniyor"** (≈5 sn).
+2. **Yeni e-postayı göster** → 08.51 e-postası solda vurgulanır; aynı kart **14.00** olur, "Son saat güncellendi · 16.00 → 14.00" (≈10 sn).
+3. **Kaynağı göster** → değişikliğin dayandığı cümle işaretlenir; kartın altında her alanın kanıtı (≈10 sn).
+4. **Yanıt bekliyor** ve **Tarihi değişenler** görünümleri (≈8 sn).
+5. **Demoyu sıfırla** (≈3 sn).
+
+`GIP_UI_TEST=1` arayüz testi modudur (etiketten eşleştirme, kırmızı "UI TESTİ" etiketi): bu modda paylaşım videosu kaydetme.
 
 ## Veri
 
-`data/emails.json` içinde kurgusal **Atlas Endüstri A.Ş.** için 28 e-posta vardır. Demo günü 15 Aralık 2026, saat dilimi Europe/Istanbul'dur. Veri setinde bilgi amaçlı mesajlar, açık tarih içermeyen işler, farklı ifadelerle anlatılan aynı iş, aynı tedarikçiye ait farklı işler (Tedarikçi B: teklif onayı / SAS-2026-0418 siparişi / bakım sözleşmesi) ve son tarihi değişen işler bulunur.
+`data/emails.json`: kurgusal **Atlas Endüstri A.Ş.** için 28 e-posta. Bilgi amaçlı mesajlar, açık tarih içermeyen işler, farklı ifadelerle anlatılan aynı iş, aynı tedarikçiye ait farklı işler (Tedarikçi B: teklif onayı / SAS-2026-0418 siparişi / bakım sözleşmesi) ve son tarihi değişen işler içerir. `data/scenario_extra.json`: yalnızca doğrulamada kullanılan iki "sonradan gelen alakasız" e-posta.
 
-Ana senaryo:
+## Kapsam dışı
 
-| Saat | Gönderen | Konu | Rolü |
-|---|---|---|---|
-| 08.12 | Satın Alma | Teklif değerlendirmesi | İstek + son saat 16.00 |
-| 08.34 | Finans | Eksik revizyon | Bağımlılık: revize teklif |
-| 08.40 | Depo ve Lojistik | Tedarikçi B sipariş onayı | Aynı tedarikçi, **farklı sipariş** (SAS-2026-0418) |
-| 08.51 | Satın Alma | Saat güncellemesi | Son saat 16.00 → 14.00 ("Yeni e-postayı göster") |
-
-## Değerlendirme
-
-```bash
-python scripts/evaluate.py --method all     # ya da --method bm25 / --method bilge
-pytest -q                                   # kart mantığı testleri
-```
-
-- Etiketli gruplar **dev** (13 e-posta) ve **test** (15 e-posta) olarak ayrılmıştır. Aynı işe ait e-postalar iki sete dağılmaz.
-- Eşik yalnızca dev setinde seçilir (çift bazında en yüksek F1), sonuç test setinde raporlanır.
-- İki yönteme de aynı numara/firma kuralları ve aynı maskelenmiş metin uygulanır. Fark yalnızca eşleştirme yönteminden gelir.
-- Çıktılar: `results/<yöntem>_report.md|json` (doğru, yanlış ve kaçırılan çiftler, P/R/F1, senaryo doğrulamaları) ve `results/thresholds.json`.
-
-### Ölçülen sonuçlar
-
-> Küçük ve kurgusal bir veri seti (28 e-posta, test setinde 7 doğru çift). Sonuçlar genelleme iddiası taşımaz.
-
-| Yöntem | Eşik (dev) | Test precision | Test recall | Test F1 | Ana senaryo doğrulamaları |
-|---|---|---|---|---|---|
-| BM25 (konu + gövde, F5 kökleme) | 0.2224 | 1.00 | 0.43 | 0.60 | 3/10 geçti |
-| BİLGE (Bilge-embedding-1B) | — | — | — | — | **ölçülmedi:** ortamdan Hugging Face erişimi yok |
-
-BM25 hata örnekleri (`results/bm25_report.md`):
-- **Kaçırılan:** "Teklif değerlendirmesi" (08.12) ↔ "Eksik revizyon" (08.34), skor 0.07. Ana senaryonun iki e-postası ortak kelime içermediği için birleşmedi. Bu nedenle BM25 modunda 08.51 e-postası ayrı bir karta düşer ve "Hangi işe ait? İnceleyin" olarak işaretlenir.
-- **Kaçırılan:** "Toplantı salonu klima arızası" ↔ "B-204 soğutma sorunu", skor 0.09 (eş anlamlı anlatım).
-- Test setinde yanlış birleştirme olmadı. Doğru birleştirilen 3 çiftten biri (SAS-2026-0418) sipariş numarası kuralıyla birleşti. Bu kural iki yöntemde de ortaktır.
-- Farklı sipariş (SAS-2026-0418) ve sonradan gelen alakasız, tarihli e-postalar teklif kartını değiştirmedi (geçti).
-
-BİLGE erişimi sağlandığında aynı komut, BİLGE satırını ve hata örneklerini `results/bilge_report.md` içinde üretir.
-
-## Arayüz ve demo kaydı
-
-```bash
-streamlit run app.py
-python scripts/screenshots.py --url http://localhost:8501 --tag bilge   # 1280×720 ve 1920×1080 kontrolü
-```
-
-30–45 saniyelik kayıt (tarayıcıyı 1280×720 ya da 1920×1080 tam ekran açın, BİLGE modunda):
-
-1. Açılış: kartta **16.00** ve **"Revize teklif bekleniyor"** görünür (≈5 sn).
-2. **Yeni e-postayı göster** → solda 08.51 "Saat güncellemesi" vurgulanır, kart yerinde kalır, **14.00** ve "Son saat güncellendi · 16.00 → 14.00" satırı çıkar (≈10 sn).
-3. **Kaynağı göster** → soldaki kaynak e-postada değişikliğe dayanak olan cümle işaretlenir. Kartın altında her alanın kanıtı listelenir (≈10 sn).
-4. **Yanıt bekliyor** ve **Tarihi değişenler** sekmelerine kısaca geçin (≈8 sn).
-5. **Demoyu sıfırla** (≈3 sn).
-
-`GIP_UI_TEST=1 streamlit run app.py` arayüz testi modunu açar. Bu modda eşleştirme etiket dosyasından yapılır ve ekranda kırmızı "UI TESTİ" etiketi görünür. **Bu modda paylaşım videosu kaydetmeyin**: gösterilen eşleşme gerçek bir yöntemin sonucu değildir.
-
-## Kapsam dışı (MVP)
-
-Gmail/Outlook bağlantısı, otomatik e-posta gönderimi ve takvime yazma bu sürümde yoktur. Uygulama yalnızca yerel örnek veriyle çalışır.
+Otomatik e-posta gönderimi ve takvime yazma yoktur. Gmail sayfası salt okunur bir aktarım kullanır.
 
 ## Lisans ve atıf
 
-- Bu reponun kodu: MIT (bkz. `LICENSE`).
-- **BİLGE modeli** bu repoya dahil değildir. Model, TÜBİTAK BİLGEM tarafından **Bilge Community License 1.0** (`bilge-community-1.0`) ile yayımlanır. Lisans Apache 2.0'ı ek koşullarla birlikte içerir ve ayrı bir marka/adlandırma politikası vardır: <https://bilge.gov.tr/license>. Modeli kullanmadan önce lisansı ve kabul edilebilir kullanım koşullarını Hugging Face sayfasında kabul edin. Ürün ya da paylaşımda "BİLGE" adını kullanmadan önce adlandırma politikasını kontrol edin.
-- BİLGE modunda: **Built with Bilge.**
-- Model kartı: <https://huggingface.co/BILGEM-AI/Bilge-embedding-1B>
+- Bu reponun kodu: MIT (`LICENSE`).
+- **BİLGE modeli** repoya dahil değildir; TÜBİTAK BİLGEM tarafından **Bilge Community License 1.0** ile yayımlanır (Apache 2.0 + ek koşullar, ayrı marka/adlandırma politikası): <https://bilge.gov.tr/license>. `results/embeddings/` altındaki vektörler modelin bu kurgusal e-postalar için ürettiği çıktılardır.
+- **Built with Bilge.** Model kartı: <https://huggingface.co/BILGEM-AI/Bilge-embedding-1B>
 
 ```bibtex
 @misc{bilge2026,

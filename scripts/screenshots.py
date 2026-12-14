@@ -48,7 +48,7 @@ def wait_ready(page):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--url", default="http://localhost:8501")
+    ap.add_argument("--url", default="http://localhost:8501/")
     ap.add_argument("--tag", default="bm25")
     args = ap.parse_args()
     OUT.mkdir(parents=True, exist_ok=True)

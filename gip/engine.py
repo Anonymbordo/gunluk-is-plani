@@ -28,6 +28,18 @@ def load_threshold(method: str) -> tuple[float, bool]:
     return DEFAULT_THRESHOLDS[method], False
 
 
+def load_settings(method: str) -> dict:
+    """evaluate.py'nin dev setinde seçtiği ayarlar (eşik, istem, bağlantı türü)."""
+    if THRESHOLDS_FILE.exists():
+        t = json.loads(THRESHOLDS_FILE.read_text(encoding="utf-8"))
+        if method in t:
+            d = t[method]
+            return {"threshold": float(d["threshold"]), "prompt": d.get("prompt"),
+                    "linkage": d.get("linkage", "single"), "tuned": True}
+    return {"threshold": DEFAULT_THRESHOLDS[method], "prompt": "sts" if method == "bilge" else None,
+            "linkage": "single", "tuned": False}
+
+
 def review_floor(hi: float) -> float:
     return round(hi * 0.75, 4)
 
@@ -66,8 +78,23 @@ def email_meta(e: dict) -> tuple[set[str], set[str]]:
     return find_refs(text), find_companies(text, e.get("from_email", ""))
 
 
+LINKAGES = ("single", "average", "complete")
+
+
+def _aggregate(scores: list[float], linkage: str) -> float:
+    """Yeni e-postanın bir karta benzerliği: tek bağlantı (en yakın üye), ortalama ya da tam bağlantı."""
+    if linkage == "single":
+        return max(scores)
+    if linkage == "average":
+        return sum(scores) / len(scores)
+    if linkage == "complete":
+        return min(scores)
+    raise ValueError(f"Bilinmeyen bağlantı türü: {linkage}")
+
+
 def group_emails(emails: list[dict], matcher, threshold: float,
-                 overrides: dict[tuple[str, str], str] | None = None) -> Grouping:
+                 overrides: dict[tuple[str, str], str] | None = None,
+                 linkage: str = "single", request_rule: bool = True) -> Grouping:
     overrides = overrides or {}
     ordered = sorted(emails, key=lambda e: e["sent_at"])
     matcher.prepare(ordered)
@@ -76,12 +103,14 @@ def group_emails(emails: list[dict], matcher, threshold: float,
     gmeta: dict[str, tuple[set, set]] = {}
     links: dict[str, Link] = {}
     reviews: list[Review] = []
+    own_deadline = {e["id"]: has_own_deadline(e) for e in ordered} if request_rule else {}
+    gdead: dict[str, bool] = {}
     for e in ordered:
         refs, comps = email_meta(e)
         cands, blocked = [], []
         for gid, members in groups.items():
             grefs, gcomps = gmeta[gid]
-            score = max(matcher.sim(e["id"], m) for m in members)
+            score = _aggregate([matcher.sim(e["id"], m) for m in members], linkage)
             ov = overrides.get((e["id"], gid))
             if ov == "split":
                 blocked.append((gid, "elle ayrıldı"))
@@ -98,6 +127,11 @@ def group_emails(emails: list[dict], matcher, threshold: float,
             if comps and gcomps and not (comps & gcomps):
                 blocked.append((gid, "farklı firma"))
                 continue
+            if request_rule and own_deadline[e["id"]] and gdead.get(gid):
+                # Kartta zaten son tarihli bir istek var; yeni e-posta değişiklik bildirmeden
+                # kendi son tarihli isteğini getiriyor: iki ayrı iş kabul edilir.
+                blocked.append((gid, "ayrı son tarihli istek"))
+                continue
             cands.append((gid, score, "sim"))
         forced = [c for c in cands if c[2] in ("ref", "override")]
         best = max(cands, key=lambda c: c[1]) if cands else None
@@ -110,10 +144,12 @@ def group_emails(emails: list[dict], matcher, threshold: float,
         if rule == "new":
             groups[gid] = [e["id"]]
             gmeta[gid] = (set(refs), set(comps))
+            gdead[gid] = bool(own_deadline.get(e["id"]))
             if best and best[1] >= lo:
                 reviews.append(Review(e["id"], best[0], best[1], joined=False))
         else:
             groups[gid].append(e["id"])
+            gdead[gid] = gdead.get(gid, False) or bool(own_deadline.get(e["id"]))
             gmeta[gid][0].update(refs)
             gmeta[gid][1].update(comps)
             if rule == "sim" and score < threshold + (threshold - lo):
@@ -123,6 +159,11 @@ def group_emails(emails: list[dict], matcher, threshold: float,
         ranked = sorted(((c[0], c[1]) for c in cands if c[0] != gid), key=lambda c: -c[1])
         links[e["id"]] = Link(e["id"], gid, rule, score, (bo[0], bo[1]) if bo else None, blocked, ranked)
     return Grouping(groups, links, reviews, matcher.key, threshold)
+
+
+def has_own_deadline(e: dict) -> bool:
+    """E-posta, değişiklik bildirmeyen ve son tarih taşıyan bir istek içeriyor mu?"""
+    return bool(extract(e).of("deadline"))
 
 
 def predicted_pairs(g: Grouping) -> set[tuple[str, str]]:
@@ -269,6 +310,6 @@ def _status(job: Job, now: datetime) -> None:
 
 
 def run_pipeline(emails: list[dict], matcher, threshold: float, now: datetime,
-                 overrides=None) -> tuple[Grouping, list[Job]]:
-    g = group_emails(emails, matcher, threshold, overrides)
+                 overrides=None, linkage: str = "single", request_rule: bool = True) -> tuple[Grouping, list[Job]]:
+    g = group_emails(emails, matcher, threshold, overrides, linkage, request_rule)
     return g, build_jobs(emails, g, now)
