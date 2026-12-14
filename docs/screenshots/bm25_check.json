@@ -1,0 +1,868 @@
+{
+ "1280x720": {
+  "1_baslangic": [
+   {
+    "name": "baslik",
+    "found": true,
+    "text": "Günlük İş Planı",
+    "inViewport": true,
+    "clipped": true,
+    "fontPx": 28,
+    "box": [
+     26,
+     26,
+     442,
+     58
+    ]
+   },
+   {
+    "name": "yontem",
+    "found": true,
+    "text": "Eşleştirme: BM25 · kelime tabanlı mod\nBİLGE kullanılmıyor · ",
+    "inViewport": true,
+    "clipped": false,
+    "fontPx": 13.76,
+    "box": [
+     458,
+     23,
+     705,
+     71
+    ]
+   },
+   {
+    "name": "kart_basligi",
+    "found": true,
+    "text": "Tedarikçi B teklifini onayla",
+    "inViewport": true,
+    "clipped": false,
+    "fontPx": 25.6,
+    "box": [
+     543,
+     184,
+     1230,
+     215
+    ]
+   },
+   {
+    "name": "son_saat",
+    "found": true,
+    "text": "16.00",
+    "inViewport": true,
+    "clipped": true,
+    "fontPx": 54.4,
+    "box": [
+     558,
+     255,
+     728,
+     309
+    ]
+   },
+   {
+    "name": "durum",
+    "found": true,
+    "text": "● Onayınız bekleniyor",
+    "inViewport": true,
+    "clipped": false,
+    "fontPx": 20.8,
+    "box": [
+     772,
+     255,
+     1215,
+     288
+    ]
+   },
+   {
+    "name": "btn_yeni",
+    "found": true,
+    "text": "Yeni e-postayı göster",
+    "inViewport": true,
+    "clipped": false,
+    "fontPx": 16,
+    "box": [
+     876,
+     24,
+     1078,
+     70
+    ]
+   },
+   {
+    "name": "btn_sifirla",
+    "found": true,
+    "text": "Demoyu sıfırla",
+    "inViewport": true,
+    "clipped": false,
+    "fontPx": 16,
+    "box": [
+     1094,
+     24,
+     1254,
+     70
+    ]
+   },
+   {
+    "name": "btn_kaynak",
+    "found": true,
+    "text": "Kaynağı göster",
+    "inViewport": true,
+    "clipped": false,
+    "fontPx": 16,
+    "box": [
+     543,
+     366,
+     655,
+     406
+    ]
+   },
+   {
+    "name": "degisim",
+    "found": false
+   },
+   {
+    "name": "takip",
+    "found": false
+   },
+   {
+    "name": "yeni_eposta",
+    "found": false
+   },
+   {
+    "name": "pageScroll",
+    "docH": 1908,
+    "vh": 720
+   }
+  ],
+  "2_guncelleme": [
+   {
+    "name": "baslik",
+    "found": true,
+    "text": "Günlük İş Planı",
+    "inViewport": true,
+    "clipped": true,
+    "fontPx": 28,
+    "box": [
+     26,
+     26,
+     442,
+     58
+    ]
+   },
+   {
+    "name": "yontem",
+    "found": true,
+    "text": "Eşleştirme: BM25 · kelime tabanlı mod\nBİLGE kullanılmıyor · ",
+    "inViewport": true,
+    "clipped": false,
+    "fontPx": 13.76,
+    "box": [
+     458,
+     23,
+     705,
+     71
+    ]
+   },
+   {
+    "name": "kart_basligi",
+    "found": true,
+    "text": "Saat güncellemesi",
+    "inViewport": true,
+    "clipped": false,
+    "fontPx": 25.6,
+    "box": [
+     543,
+     184,
+     1230,
+     215
+    ]
+   },
+   {
+    "name": "son_saat",
+    "found": true,
+    "text": "14.00",
+    "inViewport": true,
+    "clipped": true,
+    "fontPx": 54.4,
+    "box": [
+     558,
+     255,
+     728,
+     309
+    ]
+   },
+   {
+    "name": "durum",
+    "found": true,
+    "text": "! Hangi işe ait? İnceleyin",
+    "inViewport": true,
+    "clipped": false,
+    "fontPx": 20.8,
+    "box": [
+     772,
+     255,
+     1215,
+     288
+    ]
+   },
+   {
+    "name": "btn_yeni",
+    "found": true,
+    "text": "✓ Yeni e-posta geldi",
+    "inViewport": true,
+    "clipped": false,
+    "fontPx": 16,
+    "box": [
+     876,
+     24,
+     1078,
+     70
+    ]
+   },
+   {
+    "name": "btn_sifirla",
+    "found": true,
+    "text": "Demoyu sıfırla",
+    "inViewport": true,
+    "clipped": false,
+    "fontPx": 16,
+    "box": [
+     1094,
+     24,
+     1254,
+     70
+    ]
+   },
+   {
+    "name": "btn_kaynak",
+    "found": true,
+    "text": "Kaynağı göster",
+    "inViewport": true,
+    "clipped": false,
+    "fontPx": 16,
+    "box": [
+     543,
+     366,
+     655,
+     406
+    ]
+   },
+   {
+    "name": "degisim",
+    "found": false
+   },
+   {
+    "name": "takip",
+    "found": false
+   },
+   {
+    "name": "yeni_eposta",
+    "found": true,
+    "text": "Satın Alma · Burak Yılmaz\n08.51\nSaat güncellemesiYENİ",
+    "inViewport": true,
+    "clipped": false,
+    "fontPx": 16,
+    "box": [
+     27,
+     106,
+     486,
+     173
+    ]
+   },
+   {
+    "name": "pageScroll",
+    "docH": 1975,
+    "vh": 720
+   }
+  ],
+  "3_kaynak": [
+   {
+    "name": "baslik",
+    "found": true,
+    "text": "Günlük İş Planı",
+    "inViewport": true,
+    "clipped": true,
+    "fontPx": 28,
+    "box": [
+     26,
+     26,
+     442,
+     58
+    ]
+   },
+   {
+    "name": "yontem",
+    "found": true,
+    "text": "Eşleştirme: BM25 · kelime tabanlı mod\nBİLGE kullanılmıyor · ",
+    "inViewport": true,
+    "clipped": false,
+    "fontPx": 13.76,
+    "box": [
+     458,
+     23,
+     705,
+     71
+    ]
+   },
+   {
+    "name": "kart_basligi",
+    "found": true,
+    "text": "Saat güncellemesi",
+    "inViewport": true,
+    "clipped": false,
+    "fontPx": 25.6,
+    "box": [
+     543,
+     184,
+     1230,
+     215
+    ]
+   },
+   {
+    "name": "son_saat",
+    "found": true,
+    "text": "14.00",
+    "inViewport": true,
+    "clipped": true,
+    "fontPx": 54.4,
+    "box": [
+     558,
+     255,
+     728,
+     309
+    ]
+   },
+   {
+    "name": "durum",
+    "found": true,
+    "text": "! Hangi işe ait? İnceleyin",
+    "inViewport": true,
+    "clipped": false,
+    "fontPx": 20.8,
+    "box": [
+     772,
+     255,
+     1215,
+     288
+    ]
+   },
+   {
+    "name": "btn_yeni",
+    "found": true,
+    "text": "✓ Yeni e-posta geldi",
+    "inViewport": true,
+    "clipped": false,
+    "fontPx": 16,
+    "box": [
+     876,
+     24,
+     1078,
+     70
+    ]
+   },
+   {
+    "name": "btn_sifirla",
+    "found": true,
+    "text": "Demoyu sıfırla",
+    "inViewport": true,
+    "clipped": false,
+    "fontPx": 16,
+    "box": [
+     1094,
+     24,
+     1254,
+     70
+    ]
+   },
+   {
+    "name": "btn_kaynak",
+    "found": true,
+    "text": "Kaynağı gizle",
+    "inViewport": true,
+    "clipped": false,
+    "fontPx": 16,
+    "box": [
+     543,
+     415,
+     645,
+     455
+    ]
+   },
+   {
+    "name": "degisim",
+    "found": false
+   },
+   {
+    "name": "takip",
+    "found": false
+   },
+   {
+    "name": "yeni_eposta",
+    "found": true,
+    "text": "Satın Alma · Burak Yılmaz\n08.51\nSaat güncellemesiYENİ\nTedari",
+    "inViewport": true,
+    "clipped": false,
+    "fontPx": 16,
+    "box": [
+     27,
+     138,
+     486,
+     276
+    ]
+   },
+   {
+    "name": "kanit",
+    "found": true,
+    "text": "Tedarikçi B teklifinin son onay saatini bugün 14.00'e çektik",
+    "inViewport": true,
+    "clipped": false,
+    "fontPx": 14.4,
+    "box": [
+     45,
+     200,
+     412,
+     221
+    ]
+   },
+   {
+    "name": "pageScroll",
+    "docH": 2111,
+    "vh": 720
+   }
+  ],
+  "4_sifirla": {
+   "yeni_eposta_var": 0,
+   "son_saat": "16.00"
+  }
+ },
+ "1920x1080": {
+  "1_baslangic": [
+   {
+    "name": "baslik",
+    "found": true,
+    "text": "Günlük İş Planı",
+    "inViewport": true,
+    "clipped": true,
+    "fontPx": 28,
+    "box": [
+     26,
+     26,
+     665,
+     58
+    ]
+   },
+   {
+    "name": "yontem",
+    "found": true,
+    "text": "Eşleştirme: BM25 · kelime tabanlı mod\nBİLGE kullanılmıyor · ",
+    "inViewport": true,
+    "clipped": false,
+    "fontPx": 13.76,
+    "box": [
+     681,
+     23,
+     928,
+     71
+    ]
+   },
+   {
+    "name": "kart_basligi",
+    "found": true,
+    "text": "Tedarikçi B teklifini onayla",
+    "inViewport": true,
+    "clipped": false,
+    "fontPx": 25.6,
+    "box": [
+     791,
+     184,
+     1870,
+     215
+    ]
+   },
+   {
+    "name": "son_saat",
+    "found": true,
+    "text": "16.00",
+    "inViewport": true,
+    "clipped": true,
+    "fontPx": 54.4,
+    "box": [
+     806,
+     255,
+     976,
+     309
+    ]
+   },
+   {
+    "name": "durum",
+    "found": true,
+    "text": "● Onayınız bekleniyor",
+    "inViewport": true,
+    "clipped": false,
+    "fontPx": 20.8,
+    "box": [
+     1020,
+     255,
+     1855,
+     288
+    ]
+   },
+   {
+    "name": "btn_yeni",
+    "found": true,
+    "text": "Yeni e-postayı göster",
+    "inViewport": true,
+    "clipped": false,
+    "fontPx": 16,
+    "box": [
+     1314,
+     24,
+     1628,
+     70
+    ]
+   },
+   {
+    "name": "btn_sifirla",
+    "found": true,
+    "text": "Demoyu sıfırla",
+    "inViewport": true,
+    "clipped": false,
+    "fontPx": 16,
+    "box": [
+     1644,
+     24,
+     1894,
+     70
+    ]
+   },
+   {
+    "name": "btn_kaynak",
+    "found": true,
+    "text": "Kaynağı göster",
+    "inViewport": true,
+    "clipped": false,
+    "fontPx": 16,
+    "box": [
+     791,
+     366,
+     903,
+     406
+    ]
+   },
+   {
+    "name": "degisim",
+    "found": false
+   },
+   {
+    "name": "takip",
+    "found": false
+   },
+   {
+    "name": "yeni_eposta",
+    "found": false
+   },
+   {
+    "name": "pageScroll",
+    "docH": 1908,
+    "vh": 1080
+   }
+  ],
+  "2_guncelleme": [
+   {
+    "name": "baslik",
+    "found": true,
+    "text": "Günlük İş Planı",
+    "inViewport": true,
+    "clipped": true,
+    "fontPx": 28,
+    "box": [
+     26,
+     26,
+     665,
+     58
+    ]
+   },
+   {
+    "name": "yontem",
+    "found": true,
+    "text": "Eşleştirme: BM25 · kelime tabanlı mod\nBİLGE kullanılmıyor · ",
+    "inViewport": true,
+    "clipped": false,
+    "fontPx": 13.76,
+    "box": [
+     681,
+     23,
+     928,
+     71
+    ]
+   },
+   {
+    "name": "kart_basligi",
+    "found": true,
+    "text": "Saat güncellemesi",
+    "inViewport": true,
+    "clipped": false,
+    "fontPx": 25.6,
+    "box": [
+     791,
+     184,
+     1870,
+     215
+    ]
+   },
+   {
+    "name": "son_saat",
+    "found": true,
+    "text": "14.00",
+    "inViewport": true,
+    "clipped": true,
+    "fontPx": 54.4,
+    "box": [
+     806,
+     255,
+     976,
+     309
+    ]
+   },
+   {
+    "name": "durum",
+    "found": true,
+    "text": "! Hangi işe ait? İnceleyin",
+    "inViewport": true,
+    "clipped": false,
+    "fontPx": 20.8,
+    "box": [
+     1020,
+     255,
+     1855,
+     288
+    ]
+   },
+   {
+    "name": "btn_yeni",
+    "found": true,
+    "text": "✓ Yeni e-posta geldi",
+    "inViewport": true,
+    "clipped": false,
+    "fontPx": 16,
+    "box": [
+     1314,
+     24,
+     1628,
+     70
+    ]
+   },
+   {
+    "name": "btn_sifirla",
+    "found": true,
+    "text": "Demoyu sıfırla",
+    "inViewport": true,
+    "clipped": false,
+    "fontPx": 16,
+    "box": [
+     1644,
+     24,
+     1894,
+     70
+    ]
+   },
+   {
+    "name": "btn_kaynak",
+    "found": true,
+    "text": "Kaynağı göster",
+    "inViewport": true,
+    "clipped": false,
+    "fontPx": 16,
+    "box": [
+     791,
+     366,
+     903,
+     406
+    ]
+   },
+   {
+    "name": "degisim",
+    "found": false
+   },
+   {
+    "name": "takip",
+    "found": false
+   },
+   {
+    "name": "yeni_eposta",
+    "found": true,
+    "text": "Satın Alma · Burak Yılmaz\n08.51\nSaat güncellemesiYENİ",
+    "inViewport": true,
+    "clipped": false,
+    "fontPx": 16,
+    "box": [
+     27,
+     106,
+     734,
+     173
+    ]
+   },
+   {
+    "name": "pageScroll",
+    "docH": 1975,
+    "vh": 1080
+   }
+  ],
+  "3_kaynak": [
+   {
+    "name": "baslik",
+    "found": true,
+    "text": "Günlük İş Planı",
+    "inViewport": true,
+    "clipped": true,
+    "fontPx": 28,
+    "box": [
+     26,
+     26,
+     665,
+     58
+    ]
+   },
+   {
+    "name": "yontem",
+    "found": true,
+    "text": "Eşleştirme: BM25 · kelime tabanlı mod\nBİLGE kullanılmıyor · ",
+    "inViewport": true,
+    "clipped": false,
+    "fontPx": 13.76,
+    "box": [
+     681,
+     23,
+     928,
+     71
+    ]
+   },
+   {
+    "name": "kart_basligi",
+    "found": true,
+    "text": "Saat güncellemesi",
+    "inViewport": true,
+    "clipped": false,
+    "fontPx": 25.6,
+    "box": [
+     791,
+     184,
+     1870,
+     215
+    ]
+   },
+   {
+    "name": "son_saat",
+    "found": true,
+    "text": "14.00",
+    "inViewport": true,
+    "clipped": true,
+    "fontPx": 54.4,
+    "box": [
+     806,
+     255,
+     976,
+     309
+    ]
+   },
+   {
+    "name": "durum",
+    "found": true,
+    "text": "! Hangi işe ait? İnceleyin",
+    "inViewport": true,
+    "clipped": false,
+    "fontPx": 20.8,
+    "box": [
+     1020,
+     255,
+     1855,
+     288
+    ]
+   },
+   {
+    "name": "btn_yeni",
+    "found": true,
+    "text": "✓ Yeni e-posta geldi",
+    "inViewport": true,
+    "clipped": false,
+    "fontPx": 16,
+    "box": [
+     1314,
+     24,
+     1628,
+     70
+    ]
+   },
+   {
+    "name": "btn_sifirla",
+    "found": true,
+    "text": "Demoyu sıfırla",
+    "inViewport": true,
+    "clipped": false,
+    "fontPx": 16,
+    "box": [
+     1644,
+     24,
+     1894,
+     70
+    ]
+   },
+   {
+    "name": "btn_kaynak",
+    "found": true,
+    "text": "Kaynağı gizle",
+    "inViewport": true,
+    "clipped": false,
+    "fontPx": 16,
+    "box": [
+     791,
+     415,
+     894,
+     455
+    ]
+   },
+   {
+    "name": "degisim",
+    "found": false
+   },
+   {
+    "name": "takip",
+    "found": false
+   },
+   {
+    "name": "yeni_eposta",
+    "found": true,
+    "text": "Satın Alma · Burak Yılmaz\n08.51\nSaat güncellemesiYENİ\nTedari",
+    "inViewport": true,
+    "clipped": false,
+    "fontPx": 16,
+    "box": [
+     27,
+     138,
+     734,
+     276
+    ]
+   },
+   {
+    "name": "kanit",
+    "found": true,
+    "text": "Tedarikçi B teklifinin son onay saatini bugün 14.00'e çektik",
+    "inViewport": true,
+    "clipped": false,
+    "fontPx": 14.4,
+    "box": [
+     45,
+     200,
+     412,
+     221
+    ]
+   },
+   {
+    "name": "pageScroll",
+    "docH": 2111,
+    "vh": 1080
+   }
+  ],
+  "4_sifirla": {
+   "yeni_eposta_var": 0,
+   "son_saat": "16.00"
+  }
+ }
+}

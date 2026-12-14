@@ -1,0 +1,4 @@
+# BİLGE modu (model kartındaki gereksinimler)
+torch>=2.5.0
+transformers>=4.57.1
+sentence-transformers>=5.0.0

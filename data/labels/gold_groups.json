@@ -1,0 +1,24 @@
+{
+  "_aciklama": "Yalnızca değerlendirme içindir; uygulama bu dosyayı okumaz. Aynı işe ait e-postalar aynı sette tutulur. Eşik 'dev' setinde ayarlanır, sonuç 'test' setinde raporlanır.",
+  "dev": {
+    "denetim-belgeleri": ["e01", "e20"],
+    "izin-mert-kaya": ["e02"],
+    "izin-zeynep-arslan": ["e16"],
+    "tedarikci-a-hatali-parti": ["e03", "e14", "e26"],
+    "tedarikci-a-ocak-fiyatlari": ["e07", "e27"],
+    "yilbasi-katilim": ["e11"],
+    "isg-egitimi": ["e22"],
+    "yeni-personel-laptop": ["e05", "e18"]
+  },
+  "test": {
+    "tedarikci-b-teklif-onayi": ["e09", "e17", "e28"],
+    "tedarikci-b-siparis-sas-0418": ["e19", "e21"],
+    "tedarikci-b-bakim-sozlesmesi": ["e23"],
+    "toplanti-salonu-klima": ["e06", "e10"],
+    "butce-sunumu": ["e08", "e12"],
+    "hizli-nakliyat-sozlesme": ["e13", "e24"],
+    "yemekhane-menusu": ["e04"],
+    "erp-bakim": ["e15"],
+    "haftalik-ozet": ["e25"]
+  }
+}

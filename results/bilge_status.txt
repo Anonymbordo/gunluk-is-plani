@@ -1,0 +1,1 @@
+ÇALIŞTIRILAMADI: sentence-transformers/torch kurulu değil (torch)

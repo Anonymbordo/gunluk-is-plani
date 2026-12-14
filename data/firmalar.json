@@ -1,0 +1,8 @@
+{
+  "_aciklama": "Tedarikçi/iş ortağı ana listesi (kurgusal). Eşleştirme metninde firma adları maskelenir; firma yalnızca 'farklı firma ise ayır' kuralında kullanılır.",
+  "firmalar": [
+    {"ad": "Tedarikçi A", "kaliplar": ["Tedarikçi A"]},
+    {"ad": "Tedarikçi B", "kaliplar": ["Tedarikçi B"]},
+    {"ad": "Hızlı Nakliyat", "kaliplar": ["Hızlı Nakliyat"], "alan_adi": "hizlinakliyat.example"}
+  ]
+}

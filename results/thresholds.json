@@ -1,0 +1,7 @@
+{
+  "bm25": {
+    "threshold": 0.2224,
+    "dev_f1": 0.8,
+    "tuned_on": "dev"
+  }
+}

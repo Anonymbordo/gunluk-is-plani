@@ -1,0 +1,128 @@
+{
+  "method": "bm25",
+  "threshold": 0.2224,
+  "dev_f1": 0.8,
+  "dev_metrics": {
+    "precision": 1.0,
+    "recall": 0.667,
+    "f1": 0.8,
+    "tp": 4,
+    "fp": 0,
+    "fn": 2
+  },
+  "test_metrics": {
+    "precision": 1.0,
+    "recall": 0.429,
+    "f1": 0.6,
+    "tp": 3,
+    "fp": 0,
+    "fn": 4
+  },
+  "correct_pairs": [
+    {
+      "a": "e08",
+      "b": "e12",
+      "score": 0.265,
+      "a_subject": "2027 bütçe sunumu",
+      "b_subject": "Bütçe şablonu ve kur varsayımları"
+    },
+    {
+      "a": "e13",
+      "b": "e24",
+      "score": 0.252,
+      "a_subject": "Hızlı Nakliyat sözleşmesi – imza",
+      "b_subject": "İmzalı sözleşme hk."
+    },
+    {
+      "a": "e19",
+      "b": "e21",
+      "score": 0.195,
+      "a_subject": "Tedarikçi B sipariş onayı",
+      "b_subject": "SAS-2026-0418 proforma fatura"
+    }
+  ],
+  "wrong_pairs": [],
+  "missed_pairs": [
+    {
+      "a": "e06",
+      "b": "e10",
+      "score": 0.086,
+      "a_subject": "Toplantı salonu klima arızası",
+      "b_subject": "B-204 soğutma sorunu"
+    },
+    {
+      "a": "e09",
+      "b": "e17",
+      "score": 0.072,
+      "a_subject": "Teklif değerlendirmesi",
+      "b_subject": "Eksik revizyon"
+    },
+    {
+      "a": "e09",
+      "b": "e28",
+      "score": 0.121,
+      "a_subject": "Teklif değerlendirmesi",
+      "b_subject": "Saat güncellemesi"
+    },
+    {
+      "a": "e17",
+      "b": "e28",
+      "score": 0.053,
+      "a_subject": "Eksik revizyon",
+      "b_subject": "Saat güncellemesi"
+    }
+  ],
+  "scenario": [
+    {
+      "kontrol": "İlk iki e-posta aynı kartta",
+      "sonuc": "KALDI",
+      "ayrinti": "kart üyeleri: ['e09']"
+    },
+    {
+      "kontrol": "Başlangıç son saati 16.00",
+      "sonuc": "GEÇTİ",
+      "ayrinti": "16.00"
+    },
+    {
+      "kontrol": "Durum 'Revize teklif bekleniyor'",
+      "sonuc": "KALDI",
+      "ayrinti": "Onayınız bekleniyor"
+    },
+    {
+      "kontrol": "08.51 e-postası aynı karta eklendi (kart kimliği değişmedi)",
+      "sonuc": "KALDI",
+      "ayrinti": "e09 → e09"
+    },
+    {
+      "kontrol": "Son saat 14.00'e güncellendi, 16.00 geçmişte",
+      "sonuc": "KALDI",
+      "ayrinti": "güncel 16.00, geçmiş []"
+    },
+    {
+      "kontrol": "Değişikliğin kanıtı 08.51 e-postasındaki cümle",
+      "sonuc": "KALDI",
+      "ayrinti": "-"
+    },
+    {
+      "kontrol": "Önerilen takip 13.00",
+      "sonuc": "KALDI",
+      "ayrinti": "-"
+    },
+    {
+      "kontrol": "Farklı sipariş (SAS-2026-0418) ayrı kartta",
+      "sonuc": "GEÇTİ",
+      "ayrinti": "sipariş kartı: e19 / teklif kartı: e09"
+    },
+    {
+      "kontrol": "Son tarihi olmayan iş: 'Son tarih belirtilmemiş'",
+      "sonuc": "GEÇTİ",
+      "ayrinti": "klima kartı son tarihi: yok"
+    },
+    {
+      "kontrol": "Sonradan gelen alakasız tarihli e-postalar teklif kartını değiştirmedi",
+      "sonuc": "KALDI",
+      "ayrinti": "teklif kartı son saati 16.00, üyeler ['e09']"
+    }
+  ],
+  "note": "Not: Bu sonuçlar 28 e-postalık küçük ve kurgusal bir veri setine dayanır (dev: 13, test: 15 e-posta). Genelleme iddiası taşımaz."
+}
