@@ -1,1 +1,0 @@
-ÇALIŞTIRILAMADI: Önceden hesaplanmış vektör yok: bilge_vectors.npz. Önce GPU'lu makinede `python scripts/extract_bilge.py` çalıştırın.

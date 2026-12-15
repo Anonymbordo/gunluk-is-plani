@@ -5,5 +5,12 @@
     "linkage": "single",
     "dev_f1": 0.8,
     "tuned_on": "dev"
+  },
+  "bilge": {
+    "threshold": 0.736319,
+    "prompt": "clustering",
+    "linkage": "single",
+    "dev_f1": 1.0,
+    "tuned_on": "dev"
   }
 }

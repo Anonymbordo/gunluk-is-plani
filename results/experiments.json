@@ -1,0 +1,964 @@
+{
+ "experiments": {
+  "E1": {
+   "status": "çalıştırılamadı: Model kartında base_model alanı yok. Kart BİLGE-1B-Base'den türetildiğini yazıyor; bu temel model henüz yayımlanmadı, bu yüzden E1 çalıştırılamadı."
+  },
+  "E2": {
+   "pooling_check": {
+    "cos_mean_all_vs_sentence_transformers": 1.000412,
+    "cos_mean_noprompt_vs_sentence_transformers": 0.992389
+   },
+   "pooling_config": {
+    "embedding_dimension": 2048,
+    "pooling_mode": "mean",
+    "include_prompt": true
+   },
+   "variants": {
+    "Ortalama (tüm belirteçler)": {
+     "auc_dev": 0.9884,
+     "auc_test": 0.965,
+     "threshold": 0.735208,
+     "dev_f1": 1.0,
+     "test": {
+      "precision": 0.583,
+      "recall": 1.0,
+      "f1": 0.737,
+      "tp": 7,
+      "fp": 5,
+      "fn": 0
+     }
+    },
+    "Ortalama (istem hariç)": {
+     "auc_dev": 0.9884,
+     "auc_test": 0.9563,
+     "threshold": 0.716271,
+     "dev_f1": 1.0,
+     "test": {
+      "precision": 0.714,
+      "recall": 0.714,
+      "f1": 0.714,
+      "tp": 5,
+      "fp": 2,
+      "fn": 2
+     }
+    },
+    "İlk belirteç": {
+     "auc_dev": 0.9977,
+     "auc_test": 0.9592,
+     "threshold": 0.988222,
+     "dev_f1": 1.0,
+     "test": {
+      "precision": 0.714,
+      "recall": 0.714,
+      "f1": 0.714,
+      "tp": 5,
+      "fp": 2,
+      "fn": 2
+     }
+    },
+    "Son belirteç": {
+     "auc_dev": 0.9861,
+     "auc_test": 0.9563,
+     "threshold": 0.766414,
+     "dev_f1": 1.0,
+     "test": {
+      "precision": 0.583,
+      "recall": 1.0,
+      "f1": 0.737,
+      "tp": 7,
+      "fp": 5,
+      "fn": 0
+     }
+    }
+   },
+   "figure": "figures/e2_havuzlama.png"
+  },
+  "E3": {
+   "fertility": 1.535,
+   "total_tokens": 1079,
+   "total_words": 703,
+   "vocab_size": 144000,
+   "per_email_mean": 36.6,
+   "per_email_max": 53,
+   "phrases": {
+    "onaylayabilir misin": [
+     "on",
+     "ay",
+     "layabilir",
+     " misin"
+    ],
+    "14.00'e çektik": [
+     "14",
+     ".",
+     "00",
+     "'e",
+     " çektik"
+    ],
+    "Tedarikçi B'nin": [
+     "Ted",
+     "arik",
+     "çi",
+     " B",
+     "'nin"
+    ],
+    "revize fiyat teklifi": [
+     "rev",
+     "ize",
+     " fiyat",
+     " teklifi"
+    ],
+    "TLP-2026-0931": [
+     "TL",
+     "P",
+     "-",
+     "202",
+     "6",
+     "-",
+     "093",
+     "1"
+    ],
+    "imzalamanız gerekiyor": [
+     "im",
+     "zal",
+     "amanız",
+     " gerekiyor"
+    ]
+   },
+   "bm25_f5": {
+    "onaylayabilir misin": [
+     "onayl",
+     "misin"
+    ],
+    "14.00'e çektik": [
+     "14",
+     "00",
+     "çekti"
+    ],
+    "Tedarikçi B'nin": [
+     "tedar"
+    ],
+    "revize fiyat teklifi": [
+     "reviz",
+     "fiyat",
+     "tekli"
+    ],
+    "TLP-2026-0931": [
+     "tlp",
+     "2026",
+     "0931"
+    ],
+    "imzalamanız gerekiyor": [
+     "imzal",
+     "gerek"
+    ]
+   },
+   "figure": "figures/e3_bilge_token_sayilari.png"
+  },
+  "E4": {
+   "prompts": {
+    "sts": {
+     "auc_dev": 0.9838,
+     "auc_test": 0.9009,
+     "dev_f1": 1.0
+    },
+    "clustering": {
+     "auc_dev": 0.9884,
+     "auc_test": 0.9665,
+     "dev_f1": 1.0
+    },
+    "document": {
+     "auc_dev": 0.9977,
+     "auc_test": 0.9577,
+     "dev_f1": 1.0
+    },
+    "query": {
+     "auc_dev": 0.9977,
+     "auc_test": 0.9636,
+     "dev_f1": 1.0
+    }
+   },
+   "figure": "figures/e4_istemler.png",
+   "selected": "clustering"
+  },
+  "E5": {
+   "features": [
+    "kosinüs",
+    "aynı departman",
+    "log(1+saat farkı)"
+   ],
+   "coef": [
+    2.784,
+    2.134,
+    -0.292
+   ],
+   "dev_cv_auc": 0.9282,
+   "dev_cosine_auc": 0.9884,
+   "test_auc": 0.898,
+   "test_cosine_auc": 0.9665,
+   "test_pair_classifier": {
+    "tp": 1,
+    "fp": 8,
+    "fn": 6,
+    "tn": 90,
+    "precision": 0.111,
+    "recall": 0.143,
+    "f1": 0.125,
+    "accuracy": 0.867
+   },
+   "test_grouping_threshold": {
+    "precision": 0.583,
+    "recall": 1.0,
+    "f1": 0.737,
+    "tp": 7,
+    "fp": 5,
+    "fn": 0,
+    "tn": 93,
+    "accuracy": 0.952,
+    "accuracy_all_separate": 0.933
+   },
+   "n_dev_pairs": 78,
+   "n_dev_pos": 6,
+   "n_test_pairs": 105,
+   "n_test_pos": 7,
+   "accuracy_all_separate": 0.933,
+   "figure": "figures/e5_metrikler.png"
+  },
+  "E6": {
+   "methods": {
+    "Artımlı eşik (uygulama)": {
+     "dev_f1": 1.0,
+     "test": {
+      "precision": 0.583,
+      "recall": 1.0,
+      "f1": 0.737,
+      "tp": 7,
+      "fp": 5,
+      "fn": 0,
+      "tn": 93,
+      "accuracy": 0.952,
+      "accuracy_all_separate": 0.933
+     },
+     "note": "single bağlantı, eşik 0.736319"
+    },
+    "Aglomeratif (ortalama, kural yok)": {
+     "dev_f1": 0.923,
+     "test": {
+      "precision": 0.571,
+      "recall": 0.571,
+      "f1": 0.571,
+      "tp": 4,
+      "fp": 3,
+      "fn": 3
+     },
+     "note": "mesafe eşiği 0.220 (dev)"
+    },
+    "HDBSCAN (min_cluster_size=2)": {
+     "dev_f1": 0.923,
+     "test": {
+      "precision": 0.455,
+      "recall": 0.714,
+      "f1": 0.556,
+      "tp": 5,
+      "fp": 6,
+      "fn": 2
+     },
+     "note": "parametre ayarı yok"
+    }
+   },
+   "projection": "UMAP",
+   "figure_projection": "figures/e6_izdusum.png",
+   "cards": [
+    {
+     "card": "e01",
+     "title": "Denetim belgelerini paylaş",
+     "members": [
+      "e01",
+      "e20"
+     ],
+     "keywords": [
+      "denetim",
+      "süreci",
+      "denetimi",
+      "kayıtları",
+      "formları"
+     ]
+    },
+    {
+     "card": "e03",
+     "title": "Rulman partisinin kabul kararını ver",
+     "members": [
+      "e03",
+      "e14",
+      "e26"
+     ],
+     "keywords": [
+      "raporu",
+      "rulman",
+      "uygunsuzluk",
+      "kabul",
+      "kararını"
+     ]
+    },
+    {
+     "card": "e05",
+     "title": "İki dizüstü bilgisayar talebini onayla",
+     "members": [
+      "e05",
+      "e18"
+     ],
+     "keywords": [
+      "bilgisayar",
+      "iki",
+      "dizüstü",
+      "ocakta",
+      "tedariki"
+     ]
+    },
+    {
+     "card": "e06",
+     "title": "Servis bedeli için onay ver",
+     "members": [
+      "e06",
+      "e10"
+     ],
+     "keywords": [
+      "toplantı",
+      "servis",
+      "soğutma",
+      "salonu",
+      "klima"
+     ]
+    },
+    {
+     "card": "e07",
+     "title": "Tedarikçi A fiyat listesine yorumlarınızı ilet",
+     "members": [
+      "e07",
+      "e27"
+     ],
+     "keywords": [
+      "ocak",
+      "fiyat",
+      "artış",
+      "yorumlarınızı",
+      "kalem"
+     ]
+    },
+    {
+     "card": "e08",
+     "title": "Bütçe sunumunun tedarik zinciri slaytlarını gönder",
+     "members": [
+      "e08",
+      "e12"
+     ],
+     "keywords": [
+      "bütçe",
+      "sunumu",
+      "zinciri",
+      "kur",
+      "tedarik"
+     ]
+    },
+    {
+     "card": "e09",
+     "title": "Tedarikçi B teklifini onayla",
+     "members": [
+      "e09",
+      "e17",
+      "e28"
+     ],
+     "keywords": [
+      "teklifini",
+      "revize",
+      "teklifi",
+      "tedarikçi",
+      "değerlendirmesi"
+     ]
+    },
+    {
+     "card": "e13",
+     "title": "Hızlı Nakliyat sözleşmesini imzala",
+     "members": [
+      "e13",
+      "e24"
+     ],
+     "keywords": [
+      "hızlı",
+      "nakliyat",
+      "taşıma",
+      "imzalı",
+      "sözleşmesinin"
+     ]
+    },
+    {
+     "card": "e19",
+     "title": "Tedarikçi B güncel sipariş formunu onayla",
+     "members": [
+      "e19",
+      "e21",
+      "e23",
+      "e25"
+     ],
+     "keywords": [
+      "sipariş",
+      "sas",
+      "bakım",
+      "numaralı",
+      "proforma"
+     ]
+    }
+   ]
+  },
+  "E7": {
+   "tokenizers": {
+    "BİLGE": {
+     "model_id": "BILGEM-AI/Bilge-embedding-1B",
+     "vocab_size": 144000,
+     "total_tokens": 1079,
+     "fertility": 1.535
+    },
+    "BERTurk": {
+     "model_id": "dbmdz/bert-base-turkish-cased",
+     "vocab_size": 32000,
+     "total_tokens": 1147,
+     "fertility": 1.632
+    },
+    "GPT-2": {
+     "model_id": "openai-community/gpt2",
+     "vocab_size": 50257,
+     "total_tokens": 2736,
+     "fertility": 3.892
+    },
+    "Qwen2.5": {
+     "model_id": "Qwen/Qwen2.5-0.5B",
+     "vocab_size": 151665,
+     "total_tokens": 1974,
+     "fertility": 2.808
+    },
+    "XLM-R": {
+     "model_id": "FacebookAI/xlm-roberta-base",
+     "vocab_size": 250002,
+     "total_tokens": 1342,
+     "fertility": 1.909
+    }
+   },
+   "words": {
+    "BİLGE": {
+     "onaylayabilir": [
+      "on",
+      "ay",
+      "layabilir"
+     ],
+     "çektik": [
+      "çek",
+      "tik"
+     ],
+     "Tedarikçi": [
+      "Ted",
+      "arik",
+      "çi"
+     ],
+     "revize": [
+      "rev",
+      "ize"
+     ],
+     "14.00'e": [
+      "14",
+      ".",
+      "00",
+      "'e"
+     ],
+     "TLP-2026-0931": [
+      "TL",
+      "P",
+      "-",
+      "202",
+      "6",
+      "-",
+      "093",
+      "1"
+     ],
+     "imzalamanız": [
+      "im",
+      "zal",
+      "amanız"
+     ],
+     "varsayımlarını": [
+      "vars",
+      "ayım",
+      "larını"
+     ],
+     "uygunsuzluk": [
+      "uygun",
+      "suzluk"
+     ],
+     "değerlendirmesi": [
+      "değer",
+      "lendir",
+      "mesi"
+     ]
+    },
+    "BERTurk": {
+     "onaylayabilir": [
+      "onay",
+      "##layabilir"
+     ],
+     "çektik": [
+      "çekti",
+      "##k"
+     ],
+     "Tedarikçi": [
+      "Tedarik",
+      "##çi"
+     ],
+     "revize": [
+      "revize"
+     ],
+     "14.00'e": [
+      "14",
+      ".",
+      "00",
+      "'",
+      "e"
+     ],
+     "TLP-2026-0931": [
+      "TL",
+      "##P",
+      "-",
+      "20",
+      "##26",
+      "-",
+      "09",
+      "##31"
+     ],
+     "imzalamanız": [
+      "imzala",
+      "##manız"
+     ],
+     "varsayımlarını": [
+      "varsay",
+      "##ımları",
+      "##nı"
+     ],
+     "uygunsuzluk": [
+      "uygunsuz",
+      "##luk"
+     ],
+     "değerlendirmesi": [
+      "değerlendirmesi"
+     ]
+    },
+    "GPT-2": {
+     "onaylayabilir": [
+      "on",
+      "ay",
+      "lay",
+      "abil",
+      "ir"
+     ],
+     "çektik": [
+      "ç",
+      "ek",
+      "t",
+      "ik"
+     ],
+     "Tedarikçi": [
+      "Ted",
+      "ar",
+      "ik",
+      "ç",
+      "i"
+     ],
+     "revize": [
+      "rev",
+      "ize"
+     ],
+     "14.00'e": [
+      "14",
+      ".",
+      "00",
+      "'",
+      "e"
+     ],
+     "TLP-2026-0931": [
+      "TL",
+      "P",
+      "-",
+      "20",
+      "26",
+      "-",
+      "09",
+      "31"
+     ],
+     "imzalamanız": [
+      "im",
+      "z",
+      "al",
+      "aman",
+      "ı",
+      "z"
+     ],
+     "varsayımlarını": [
+      "v",
+      "ars",
+      "ay",
+      "ı",
+      "ml",
+      "ar",
+      "ı",
+      "n",
+      "ı"
+     ],
+     "uygunsuzluk": [
+      "uy",
+      "gun",
+      "su",
+      "z",
+      "lu",
+      "k"
+     ],
+     "değerlendirmesi": [
+      "de",
+      "ğ",
+      "er",
+      "l",
+      "end",
+      "irm",
+      "esi"
+     ]
+    },
+    "Qwen2.5": {
+     "onaylayabilir": [
+      "on",
+      "ay",
+      "lay",
+      "abilir"
+     ],
+     "çektik": [
+      "ç",
+      "ekt",
+      "ik"
+     ],
+     "Tedarikçi": [
+      "T",
+      "edar",
+      "ik",
+      "çi"
+     ],
+     "revize": [
+      "rev",
+      "ize"
+     ],
+     "14.00'e": [
+      "1",
+      "4",
+      ".",
+      "0",
+      "0",
+      "'e"
+     ],
+     "TLP-2026-0931": [
+      "T",
+      "LP",
+      "-",
+      "2",
+      "0",
+      "2",
+      "6",
+      "-",
+      "0",
+      "9",
+      "3",
+      "1"
+     ],
+     "imzalamanız": [
+      "im",
+      "z",
+      "al",
+      "aman",
+      "ız"
+     ],
+     "varsayımlarını": [
+      "vars",
+      "ayı",
+      "ml",
+      "ar",
+      "ını"
+     ],
+     "uygunsuzluk": [
+      "uy",
+      "guns",
+      "uz",
+      "l",
+      "uk"
+     ],
+     "değerlendirmesi": [
+      "de",
+      "ğer",
+      "l",
+      "end",
+      "irm",
+      "esi"
+     ]
+    },
+    "XLM-R": {
+     "onaylayabilir": [
+      "onay",
+      "layabilir"
+     ],
+     "çektik": [
+      "çekti",
+      "k"
+     ],
+     "Tedarikçi": [
+      "Te",
+      "da",
+      "rik",
+      "çi"
+     ],
+     "revize": [
+      "revi",
+      "ze"
+     ],
+     "14.00'e": [
+      "14.00",
+      "'",
+      "e"
+     ],
+     "TLP-2026-0931": [
+      "T",
+      "LP",
+      "-20",
+      "26",
+      "-",
+      "09",
+      "31"
+     ],
+     "imzalamanız": [
+      "imza",
+      "la",
+      "manız"
+     ],
+     "varsayımlarını": [
+      "varsa",
+      "yım",
+      "larını"
+     ],
+     "uygunsuzluk": [
+      "uygun",
+      "suzluk"
+     ],
+     "değerlendirmesi": [
+      "değerlendirme",
+      "si"
+     ]
+    }
+   },
+   "figure_fertility": "figures/e7_tokenizer_fertility.png",
+   "figure_pieces": "figures/e7_tokenizer_parcalari.png"
+  },
+  "E8": {
+   "n_layers": 16,
+   "dev_auc": [
+    0.8519,
+    0.8843,
+    0.9491,
+    0.8843,
+    0.9653,
+    0.9745,
+    0.9676,
+    0.9884,
+    0.9699,
+    0.9676,
+    0.9259,
+    0.9167,
+    0.9259,
+    0.9861,
+    0.9861,
+    0.9884,
+    0.9884
+   ],
+   "best_layer_dev": 7,
+   "tied_best_layers": [
+    7,
+    15,
+    16
+   ],
+   "last_layer_dev": 0.9884,
+   "best_layer_test_auc": 0.8557,
+   "last_layer_test_auc": 0.965,
+   "figure": "figures/e8_katmanlar.png"
+  },
+  "E9": {
+   "mean_cos": 0.6299,
+   "min_cos": 0.4256,
+   "max_cos": 0.9,
+   "p05_p95": [
+    0.502,
+    0.7804
+   ],
+   "pos_min": 0.735,
+   "neg_max": 0.8788,
+   "auc_dev_raw": 0.9884,
+   "auc_test_raw": 0.9665,
+   "auc_dev_centered": 0.9884,
+   "auc_test_centered": 0.9723,
+   "same_company_diff_job": [
+    {
+     "a": "e03",
+     "b": "e07",
+     "cos": 0.6652,
+     "percentile": 69.3
+    },
+    {
+     "a": "e03",
+     "b": "e27",
+     "cos": 0.5977,
+     "percentile": 34.4
+    },
+    {
+     "a": "e07",
+     "b": "e14",
+     "cos": 0.6464,
+     "percentile": 60.3
+    },
+    {
+     "a": "e07",
+     "b": "e26",
+     "cos": 0.688,
+     "percentile": 81.0
+    },
+    {
+     "a": "e09",
+     "b": "e19",
+     "cos": 0.7905,
+     "percentile": 96.3
+    },
+    {
+     "a": "e09",
+     "b": "e23",
+     "cos": 0.7178,
+     "percentile": 87.6
+    },
+    {
+     "a": "e14",
+     "b": "e27",
+     "cos": 0.5763,
+     "percentile": 23.8
+    },
+    {
+     "a": "e17",
+     "b": "e19",
+     "cos": 0.7348,
+     "percentile": 90.7
+    },
+    {
+     "a": "e17",
+     "b": "e23",
+     "cos": 0.6406,
+     "percentile": 57.7
+    },
+    {
+     "a": "e19",
+     "b": "e23",
+     "cos": 0.743,
+     "percentile": 92.6
+    },
+    {
+     "a": "e19",
+     "b": "e28",
+     "cos": 0.7847,
+     "percentile": 95.2
+    },
+    {
+     "a": "e23",
+     "b": "e28",
+     "cos": 0.719,
+     "percentile": 87.8
+    },
+    {
+     "a": "e26",
+     "b": "e27",
+     "cos": 0.6201,
+     "percentile": 46.3
+    }
+   ],
+   "figure": "figures/e9_geometri.png"
+  }
+ },
+ "hard_cases": [
+  {
+   "a": "e09",
+   "b": "e17",
+   "case": "Aynı iş, az ortak kelime (Teklif değerlendirmesi ↔ Eksik revizyon)",
+   "same_job": true,
+   "bilge": 0.7424,
+   "bilge_unmasked": 0.7555,
+   "bm25": 0.0888
+  },
+  {
+   "a": "e09",
+   "b": "e28",
+   "case": "Aynı iş, farklı konu (Teklif değerlendirmesi ↔ Saat güncellemesi)",
+   "same_job": true,
+   "bilge": 0.822,
+   "bilge_unmasked": 0.857,
+   "bm25": 0.1419
+  },
+  {
+   "a": "e06",
+   "b": "e10",
+   "case": "Aynı iş, eş anlamlı anlatım (klima arızası ↔ B-204 soğutma)",
+   "same_job": true,
+   "bilge": 0.8486,
+   "bilge_unmasked": 0.8487,
+   "bm25": 0.0894
+  },
+  {
+   "a": "e09",
+   "b": "e23",
+   "case": "Aynı firma, farklı iş (Tedarikçi B teklif ↔ bakım sözleşmesi)",
+   "same_job": false,
+   "bilge": 0.7178,
+   "bilge_unmasked": 0.7724,
+   "bm25": 0.1553
+  },
+  {
+   "a": "e02",
+   "b": "e16",
+   "case": "Benzer konu, farklı talep no (TLP-0931 ↔ TLP-0944)",
+   "same_job": false,
+   "bilge": 0.8788,
+   "bilge_unmasked": 0.9082,
+   "bm25": 0.2903
+  }
+ ],
+ "thresholds": {
+  "bm25": {
+   "threshold": 0.253975,
+   "prompt": null,
+   "linkage": "single",
+   "dev_f1": 0.8,
+   "tuned_on": "dev"
+  },
+  "bilge": {
+   "threshold": 0.736319,
+   "prompt": "clustering",
+   "linkage": "single",
+   "dev_f1": 1.0,
+   "tuned_on": "dev"
+  }
+ },
+ "cost": {
+  "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+  "dtype": "bfloat16",
+  "load_seconds": 4.12,
+  "encode_ms_per_email_mean": 27.49,
+  "encode_ms_per_email_median": 27.07,
+  "gpu_peak_allocated_mib": 2431,
+  "embedding_dim": 2048,
+  "n_layers": 16,
+  "max_seq_length": 8192,
+  "model_revision": "fe80faa4a8fbf0844916e9e6933da7984f9ec229"
+ }
+}

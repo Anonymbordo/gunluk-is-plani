@@ -1,0 +1,65 @@
+{
+ "created_at": "2026-12-14T17:25:26+00:00",
+ "model_id": "BILGEM-AI/Bilge-embedding-1B",
+ "dtype": "bfloat16",
+ "python": "3.12.10",
+ "os": "Windows 11",
+ "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+ "cuda": true,
+ "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+ "gpu_total_mib": 6140,
+ "versions": {
+  "torch": "2.6.0+cu124",
+  "transformers": "5.24.1",
+  "sentence-transformers": "6.3.0",
+  "huggingface-hub": "2.5.0",
+  "numpy": "2.5.4",
+  "scikit-learn": "1.9.1"
+ },
+ "n_emails": 28,
+ "n_scenario_extra": 2,
+ "ram_total_gib": 15.6,
+ "model_revision": "fe80faa4a8fbf0844916e9e6933da7984f9ec229",
+ "base_model_from_card": null,
+ "license_from_card": "other",
+ "load_seconds": 4.12,
+ "max_seq_length": 8192,
+ "prompts": {
+  "query": "Yönerge: Bir soru verildiğinde, soruyu yanıtlayan pasajları getirin\nSorgu: ",
+  "document": " ",
+  "classification": "Yönerge: Verilen metni sınıflandırın\nSorgu: ",
+  "clustering": "Yönerge: Verilen metnin konusunu veya temasını belirleyin\nSorgu: ",
+  "sts": "Yönerge: Anlamsal olarak benzer metni getirin\nSorgu: "
+ },
+ "modules": [
+  "Transformer",
+  "Pooling",
+  "Normalize"
+ ],
+ "pooling": {
+  "embedding_dimension": 2048,
+  "pooling_mode": "mean",
+  "include_prompt": true
+ },
+ "embedding_dim": 2048,
+ "encode_ms_per_email_mean": 27.49,
+ "encode_ms_per_email_median": 27.07,
+ "gpu_peak_allocated_mib": 2431,
+ "pooling_check": {
+  "cos_mean_all_vs_sentence_transformers": 1.000412,
+  "cos_mean_noprompt_vs_sentence_transformers": 0.992389
+ },
+ "n_layers": 16,
+ "status": {
+  "model_bilgisi": "ok (0.3 s)",
+  "istem_vektorleri": "ok (1.6 s)",
+  "hiz_olcumu": "ok (0.8 s)",
+  "katmanlar_ve_havuzlama": "ok (1.6 s)",
+  "tokenizer_bilge": "ok (0.0 s)",
+  "tokenizer_BERTurk": "ok (0.7 s)",
+  "tokenizer_GPT-2": "ok (0.8 s)",
+  "tokenizer_Qwen2.5": "ok (1.1 s)",
+  "tokenizer_XLM-R": "ok (3.1 s)",
+  "temel_model": "HATA: RuntimeError: Model kartında base_model alanı yok. Kart BİLGE-1B-Base'den türetildiğini yazıyor; bu temel model henüz yayımlanmadı, bu yüzden E1 çalıştırılamadı."
+ }
+}

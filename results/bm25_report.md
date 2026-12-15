@@ -29,7 +29,7 @@ _yok_
 
 ## Aday ayarlar
 
-Seçim yalnızca dev F1'ine göre yapılır. Test sütunu **ablasyondur**; seçimde kullanılmadı. Eşitlikte daha geniş eşik platosu seçilir; bu kural test ablasyonu görüldükten sonra yazıldı.
+İstem görev tanımına göre sabittir ('clustering'); bağlantı türü ve eşik yalnızca dev F1'ine göre seçilir. Diğer istemler ve test sütunu **ablasyondur**. Eşitlikte daha geniş eşik platosu seçilir; bu kural test ablasyonu görüldükten sonra yazıldı.
 
 | İstem | Bağlantı | Eşik | Plato genişliği | Dev F1 | Test P | Test R | Test F1 |
 |---|---|---|---|---|---|---|---|

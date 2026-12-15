@@ -1,30 +1,40 @@
-# LinkedIn paylaşım taslağı
+# LinkedIn paylaşımı
 
-> Yalnızca ölçülmüş sonuçlar kullanıldı. Carousel sayfaları: `docs/linkedin/carousel.pdf` (scripts/run_all.ps1 üretir). BİLGE sonucu henüz ölçülmediği için o bölüm boş bırakıldı. BİLGE değerlendirmesini çalıştırdıktan sonra `results/bilge_report.md` dosyasındaki sayılarla doldurun.
+“Saat Güncelleme” başlıklı bir e-posta geldi. Hangi teklifin saati değişti?
 
----
+Gmail için geliştirdiğim Günlük İş Planı doğru kartı buldu. Ama testte beni en çok düşündüren şey, iki yanlış kararın nasıl beş hatalı eşleşmeye dönüştüğüydü.
 
-Bir teklifin onay saati 16.00'dan 14.00'e çekildi. Onayı bekleten belge başka bir e-postadaydı. BİLGE bu mesajları birleştirip yöneticinin önüne doğru işi, doğru saatle koyabilir mi?
+Videoda Tedarikçi B’nin teklif kartındaki son onay saati 11.30’dan 02.30’a güncelleniyor. Mesajı doğru kartla eşleştirmek için TÜBİTAK BİLGEM’in geliştirdiği Bilge-embedding-1B’yi kullandım.
 
-Bunu denemek için küçük bir prototip yaptım: **Günlük İş Planı**. Türkçe iş e-postalarını okuyup sabah üç soruya cevap veriyor:
-→ Bugün neyi yapmam ya da onaylamam gerekiyor?
-→ Hangi iş başkasından gelecek bir yanıta bağlı?
-→ Hangi işin son saati yeni bir e-postayla değişti?
+BİLGE burada nasıl çalışıyor?
 
-Nasıl çalışıyor:
-• Aynı işe ait ama farklı kişilerden, farklı konu başlıklarıyla gelen e-postaları TÜBİTAK BİLGEM'in Bilge-embedding-1B modeliyle anlamsal olarak eşleştiriyorum.
-• Son tarih, bağımlılık ve durum gibi alanlar ayrı bir adımda kaynak cümleden çıkarılıyor. Kartta her bilginin hangi e-postadaki hangi cümleye dayandığı görünüyor.
-• Farklı sipariş numarası taşıyan e-postalar ayrı tutuluyor. Aynı tedarikçi adının geçmesi tek başına iki işi birleştirmiyor.
-• "13.00'te takip et" gibi öneriler e-postadan gelmediği için ayrı etiketle gösteriliyor.
+• Firma adlarını ve referans numaralarını maskeleyip e-postanın konusunu ve gövdesini birlikte kodluyorum.
+• BİLGE, her mesajı 2048 boyutlu bir vektöre dönüştürüyor. İki vektörün yönünü kosinüs benzerliğiyle karşılaştırıyorum.
+• Referansları ayrıca kontrol ediyorum. Örneğin iki izin talebi neredeyse aynı cümlelerle yazılmış olsa bile talep numaraları farklıysa ayrı kartlarda kalıyor.
 
-Karşılaştırma (28 kurgusal e-posta, küçük bir veri seti; eşik dev setinde ayarlandı, sonuçlar ayrı test setinde):
-• BM25 (kelime tabanlı): precision 1.00, recall 0.29, F1 0.44. Ana senaryodaki üç e-postayı birleştiremedi: "Teklif değerlendirmesi" ile "Eksik revizyon" arasında neredeyse ortak kelime yok.
-• BİLGE: [ölçüm sonrası doldurulacak]
+28 kurgusal e-postanın 13’ünü geliştirme, 15’ini test için ayırdım. Testte iki yöntem de 105 çiftin 100’ünde doğru karar verdi. Hata yaptıkları yerler ise çok farklıydı.
 
-[Demo videosu]
+• BİLGE ile aynı işe ait 7 çiftin tamamını yakaladım. Farklı işlere ait 5 çift de aynı karta girdi. F1 skoru 0,74.
+• Kelime eşleşmesine dayalı BM25 hiç yanlış birleştirme yapmadı ama 7 çiftin 5’ini kaçırdı. F1 skoru 0,44.
 
-Kod ve değerlendirme betiği GitHub'da: [repo bağlantısı]
+Beş hatanın izini sürünce tek bir sipariş kartına ulaştım.
 
-Built with Bilge · Bilge Community License 1.0
+Kartta sipariş onayı ve proforma fatura vardı. Bakım sözleşmesi siparişe benzediği için karta girdi ve iki yanlış eşleşme oluştu. Ardından haftalık satın alma özeti geldi. O da siparişe benziyordu. Bu kez kartta üç mesaj vardı.
 
-#yapayzeka #NLP #Türkçe #embedding #BİLGE
+Karta girmek için tek bir üyeyle eşiği aşmak yetiyordu. Böylece iki karar, beş hatalı çift üretti.
+
+Maskeleme ayırt edici bilgileri silebilir. Bu örnekte siparişle bakım sözleşmesinin benzerliğini 0,78’den 0,74’e düşürdü ama skor hâlâ eşiğin üzerindeydi. Üstelik iki hatalı mesajda da referans yoktu. Benzer satın alma dili karşısında numara kuralı devreye giremedi.
+
+Katmanları da inceledim. Aynı işe ait çiftleri ayırt etme becerisi (ROC-AUC) düzenli artmadı. Geliştirme setinde 7, 15 ve 16. katmanlar zirveyi paylaştı.
+
+Geliştirme setinde 12 ayarın 10’u aynı F1’i verdi. Az örnekle eşik seçmek zor. Testte de tek bir sıra dışı mesaj sonucu ciddi biçimde değiştirebiliyor. Eşitliği bozan kuralı da ilk test sonuçlarını gördükten sonra belirledim. Bulguları yeni bir veri setinde sınamak gerekiyor.
+
+Videoyu VoxCPM2 ile klonladığım kendi sesimle anlattım.
+
+BİLGE’nin nasıl çalıştığını anlatan görsel rehber, teknik rapor ve kaynak kodları burada
+https://github.com/Anonymbordo/gunluk-is-plani
+
+Önemli bir mesajı kaçırmak mı, yoksa iki farklı işi birleştirmek mi?
+
+Built with Bilge
+#BİLGE #TÜBİTAKBİLGEM #DoğalDilİşleme #Embedding #YapayZekâ

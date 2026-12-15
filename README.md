@@ -1,6 +1,14 @@
 # Günlük İş Planı
 
-**Demo** · [Teknik analiz](docs/teknik_analiz.md) · [BİLGE'yi kendi projende kullan](docs/bilge_kullanim_rehberi.md) · [Kendi Gmail e-postalarınla (MCP)](docs/gmail_mcp.md)
+**[BİLGE nasıl çalışıyor? · 8 sayfalık görsel rehber](docs/BILGE_Karusel.pdf)**  ·  **[Teknik rapor · 10 sayfa](docs/BILGE_Teknik_Rapor.pdf)**
+
+Gmail’e “Saat Güncelleme” başlıklı bir mesaj geldiğinde hangi teklif kartı değişmeli? Bu projede [TÜBİTAK BİLGEM’in Bilge-embedding-1B modeli](https://huggingface.co/BILGEM-AI/Bilge-embedding-1B) mesajların anlam yakınlığını ölçüyor. Uygulama referansları ayrıca kontrol ediyor ve güncellenen saati kaynak e-postayla birlikte gösteriyor.
+
+Videoda son saat **11.30 → 02.30**, kurgusal değerlendirme senaryosunda **16.00 → 14.00** olarak değişiyor. Ölçümler 28 kurgusal e-postaya ait. Geliştirme setinde 13, test setinde 15 mesaj var.
+
+**[Deneyler ve grafikler](docs/teknik_analiz.md)** · [BİLGE'yi kendi projende kullan](docs/bilge_kullanim_rehberi.md) · [Gmail aktarımı](docs/gmail_mcp.md) · [Test sonuçları](results/bilge_report.md)
+
+Built with Bilge
 
 Türkçe iş e-postalarından yöneticinin günlük iş planını çıkaran Streamlit prototipi. Sabah gelen kutusunu açan yöneticiye üç soruyla cevap verir:
 
@@ -82,8 +90,13 @@ Sayılar `results/bilge_report.md` ve `results/bm25_report.md` dosyalarındadır
 <!-- SONUCLAR -->
 | Yöntem | Seçilen ayar (dev) | Test P | Test R | Test F1 | Senaryo kontrolleri |
 |---|---|---|---|---|---|
-| BİLGE (Bilge-embedding-1B) | `run_all.ps1` sonrası dolacak | | | | |
+| BİLGE (Bilge-embedding-1B) | istem `clustering` (görev tanımı), single bağlantı, eşik 0.736 | 0.58 | 1.00 | 0.74 | 11/11 |
 | BM25 (konu + gövde, F5 kökleme) | single bağlantı, eşik 0.254 | 1.00 | 0.29 | 0.44 | 4/11 |
+
+**İki yanlış kart kararı, beş hatalı çift.** Sipariş onayı ve proforma faturanın bulunduğu karta önce bakım sözleşmesi, sonra haftalık satın alma özeti eklendi. Tek bağlantı yönteminde kartın bir üyesiyle eşiği aşmak yeterliydi. İlk ekleme iki, ikincisi üç hatalı çift oluşturdu. Beş çiftin üçünün kendi skoru eşik altındaydı.
+
+BİLGE ile 7 doğru çiftin tamamı bulundu. BM25 yanlış birleştirme yapmadı ancak 5 doğru çifti kaçırdı. İki yöntemin doğruluğu da 100/105. İlk test karşılaştırması görüldükten sonra eşitlik kuralı değiştiği için sonuçlar keşif amaçlıdır.
+
 <!-- /SONUCLAR -->
 
 ## Demo kaydı (30–45 sn)
