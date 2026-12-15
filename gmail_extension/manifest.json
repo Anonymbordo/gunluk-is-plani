@@ -1,0 +1,16 @@
+{
+  "manifest_version": 3,
+  "name": "Günlük İş Planı · BİLGE",
+  "version": "0.1.0",
+  "description": "Gmail'in içinde BİLGE ile iş kartları ve senin sesinle asistan. E-postalar yalnızca kendi bilgisayarındaki sunucuya (127.0.0.1) gider.",
+  "permissions": ["storage", "offscreen"],
+  "host_permissions": ["http://127.0.0.1:8765/*"],
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [
+    {
+      "matches": ["https://mail.google.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

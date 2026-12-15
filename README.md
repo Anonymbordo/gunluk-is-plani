@@ -15,6 +15,8 @@ Videoda son saat **11.30 → 02.30**, kurgusal değerlendirme senaryosunda **16.
 
 Built with Bilge
 
+**[Gmail panelini kur](docs/gmail_paneli.md)** · [Tarayıcı eklentisi](gmail_extension/) · [Yerel sunucu](gip/agent_server.py) · [Sesli asistan kodu](gip/assistant/)
+
 Türkçe iş e-postalarından yöneticinin günlük iş planını çıkaran Streamlit prototipi. Sabah gelen kutusunu açan yöneticiye üç soruyla cevap verir:
 
 - **Bugün** hangi işleri yapmam veya onaylamam gerekiyor?
@@ -35,7 +37,7 @@ pip install -r requirements.txt
 streamlit run app.py
 ```
 
-- **Ana sayfa:** kurgusal demo günü (15 Aralık 2026, Europe/Istanbul). Repodaki `results/embeddings/` vektörleri GPU'da BİLGE ile üretildiği için demo **GPU'suz makinede de gerçek BİLGE skorlarıyla** açılır; her e-postanın metni SHA-1 ile kontrol edilir, metin değişmişse vektör kullanılmaz.
+- **Ana sayfa:** gelen kutusu görünümünde kurgusal demo günü (15 Aralık 2026, Europe/Istanbul): solda klasörler (Bugün / Yanıt bekliyor / Tarihi değişenler / Bilgi amaçlı) ve BİLGE iş kartı etiketleri, ortada e-postalar, sağda seçilen e-postanın iş kartı ve kaynak cümlesi. Eski iki sütunlu ekran: `/?mode=klasik`. Repodaki `results/embeddings/` vektörleri GPU'da BİLGE ile üretildiği için demo **GPU'suz makinede de gerçek BİLGE skorlarıyla** açılır; her e-postanın metni SHA-1 ile kontrol edilir, metin değişmişse vektör kullanılmaz.
 - **BİLGE Laboratuvarı** (`/BILGE_Laboratuvari`): iki metnin benzerliği, tokenizer karşılaştırması, analiz grafikleri. Canlı model gerekir.
 - **Gmail İş Planı** (`/Gmail_Is_Plani`): kendi e-postaların, son Gmail MCP aktarımından. Ayrıntı: [docs/gmail_mcp.md](docs/gmail_mcp.md).
 
@@ -86,6 +88,7 @@ e-posta ─► alan çıkarımı (gip/extract.py)     istek · son tarih · değ
 - Her aday ayar (BİLGE: istem × bağlantı türü; BM25: bağlantı türü) için eşik **yalnızca dev'de** seçilir: en yüksek çift F1'ini veren en geniş eşik platosunun ortası.
 - Adaylar arasında da yalnızca dev'e bakılır: önce dev F1, eşitlikte daha geniş plato (eşiğe daha az duyarlı ayar), sonra sabit sıra.
 - Test yalnızca kilitlenen ayarla raporlanır; diğer adayların test sonuçları ayrı bir **ablasyon** tablosundadır.
+- **İstem:** görev tanımına göre sabit: model kartındaki `clustering` istemi ("Verilen metnin konusunu veya temasını belirleyin"). Dev seti istemler arasında ayrım yapamadı (sts, clustering, document, query dev F1 1.0); diğer istemler ablasyon olarak raporlanır.
 - **Şeffaflık notu:** "ayrı son tarihli istek" kuralı ve eşitlikte plato genişliği kuralı, BİLGE'nin ilk koşusunda test ablasyonu ve demo hataları görüldükten sonra eklendi. Bu yüzden test sayıları tamamen bağımsız bir tahmin değildir; bağımsız doğrulama için yeni, kör yazılmış bir test seti gerekir.
 
 ## Ölçülen sonuçlar
@@ -103,6 +106,21 @@ Sayılar `results/bilge_report.md` ve `results/bm25_report.md` dosyalarındadır
 BİLGE ile 7 doğru çiftin tamamı bulundu. BM25 yanlış birleştirme yapmadı ancak 5 doğru çifti kaçırdı. İki yöntemin doğruluğu da 100/105. İlk test karşılaştırması görüldükten sonra eşitlik kuralı değiştiği için sonuçlar keşif amaçlıdır.
 
 <!-- /SONUCLAR -->
+
+## Gmail paneli ve sesli asistan
+
+[Gmail eklentisi](gmail_extension/) gelen kutusundaki mesajları [yerel sunucuya](gip/agent_server.py) iletir. Eşleştirme için BİLGE kullanılır. Model yüklenemezse panel BM25’e geçtiğini belirtir. Asistan karttaki bilgileri Türkçe bir şablona yerleştirir. Varsayılan ayarda yalnızca altyazı gösterilir.
+
+**[Gmail için kurulum, ses seçenekleri ve gizlilik](docs/gmail_paneli.md)**
+
+Streamlit demosunda gerçek bir posta hesabı gerekmez. Kurulumdan sonra kurgusal mesajların konuşma metinlerini üretmek için şu komutu çalıştırın.
+
+```bash
+python scripts/assistant_demo.py --model none --no-voice
+```
+
+İsteğe bağlı yerel ses üretimi için kendi kaydınızı ve birebir dökümünü `.private/voice/reference.wav` ve `.private/voice/reference.txt` yollarına koyun. `python -m pip install -r requirements-voice.txt` ardından `python scripts/assistant_demo.py --model none` çalıştırın. Demo, üretilen sesleri `.private/voice_cache/` dizininden okur. Referans ses ve hesap bilgileri dağıtıma dahil değildir.
+
 
 ## Demo kaydı (30–45 sn)
 

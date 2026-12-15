@@ -6,6 +6,8 @@ Yöntem seçimi: GIP_MATCHER=auto|bilge|bm25 (varsayılan auto: BİLGE yüklenem
 from __future__ import annotations
 
 import html
+from pathlib import Path
+import json
 import os
 from datetime import date, datetime, timedelta
 
@@ -38,6 +40,14 @@ div[data-testid="stVerticalBlock"] { gap: 0.55rem; }
 .method.bm25 { background: var(--blue-bg); color: var(--blue); border:1px solid #C5D6EE; }
 .method.test { background: var(--red-bg); color: var(--red); border:1px solid #F0C4BE; }
 
+.speech { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); z-index: 1000; max-width: min(900px, 86vw);
+          background: rgba(20,33,61,.94); color: #fff; border-radius: 14px; padding: 12px 18px; font-size: 1.08rem; line-height: 1.45;
+          box-shadow: 0 8px 28px rgba(20,33,61,.25); animation: speechIn .35s ease-out; }
+.speech-h { font-size: .78rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; opacity: .85; margin-bottom: 4px; }
+.speech .ai { margin-left: 10px; background: rgba(255,255,255,.16); border-radius: 5px; padding: 1px 7px; font-weight: 600; }
+@keyframes speechIn { from { opacity: 0; transform: translate(-50%, 10px); } to { opacity: 1; transform: translate(-50%, 0); } }
+.st-key-voice_audio { position: fixed; left: -9999px; height: 0; overflow: hidden; }
+.st-key-btn_voice button { height: 46px; font-size: 1rem; font-weight: 650; border-radius: 9px; white-space: nowrap; }
 .st-key-btn_new button, .st-key-btn_reset button { height: 46px; font-size: 1rem; font-weight: 650; border-radius: 9px; white-space: nowrap; }
 .st-key-btn_new button { background: var(--ink); color: #fff; border: 1px solid var(--ink); }
 .st-key-btn_new button:hover { background: #22345C; color:#fff; border-color:#22345C; }
@@ -128,14 +138,28 @@ ss.setdefault("flash", False)
 ss.setdefault("source_job", None)
 ss.setdefault("overrides", {})
 ss.setdefault("view", "bugun")
+ss.setdefault("voice_on", False)
+ss.setdefault("pending_speech", None)
+ss.setdefault("last_speech", None)
 
 
 def on_new():
     ss.phase, ss.flash = "updated", True
+    if ss.voice_on:
+        ss.pending_speech = "yeni_mail"
 
 
 def on_reset():
     ss.phase, ss.flash, ss.source_job, ss.overrides, ss.view = "start", False, None, {}, "bugun"
+    ss.pending_speech, ss.last_speech = None, None
+
+
+def on_voice():
+    ss.voice_on = not ss.voice_on
+    if ss.voice_on:
+        ss.pending_speech = "sabah_ozeti" if ss.phase == "start" else "yeni_mail"
+    else:
+        ss.pending_speech, ss.last_speech = None, None
 
 
 def toggle_source(job_id):
@@ -373,7 +397,7 @@ changed_jobs = sorted([j for j in jobs if j.history],
                       key=lambda j: BY_ID[j.change_evidence.email_id]["sent_at"], reverse=True)
 
 # ------------------------------------------------------------------ üst bant
-c1, c2, c3, c4 = st.columns([3.1, 3.0, 1.55, 1.25], vertical_alignment="center")
+c1, c2, cv, c3, c4 = st.columns([2.9, 2.6, 1.35, 1.55, 1.2], vertical_alignment="center")
 with c1:
     st.markdown(
         f'<div class="topbar"><h1>Günlük İş Planı</h1><div class="meta">'
@@ -393,6 +417,11 @@ with c2:
         badge = ('<span class="method test">UI TESTİ · etiketten eşleştirme'
                  '<small>gerçek yöntem değil, yalnızca arayüz doğrulaması</small></span>')
     st.markdown(badge, unsafe_allow_html=True, help=bilge_err if bilge_err else None)
+with cv:
+    st.button("🔊 Asistan açık" if ss.voice_on else "🔊 Asistanı başlat", key="btn_voice", on_click=on_voice,
+              use_container_width=True, disabled=method != "bilge",
+              help="Asistan, BİLGE'nin bulduklarını senin sesinle söyler (yapay zekâ sesi)."
+              if method == "bilge" else "Sesli asistan yalnızca BİLGE yöntemiyle çalışır.")
 with c3:
     st.button("✓ Yeni e-posta geldi" if ss.phase == "updated" else "Yeni e-postayı göster", key="btn_new", on_click=on_new, disabled=ss.phase == "updated",
               use_container_width=True)
@@ -517,5 +546,30 @@ with right:
                           args=(r.email_id, r.job_id, "merge"))
                 b2.button("Ayrı tut", key=f"s_{r.email_id}_{r.job_id}", on_click=set_override,
                           args=(r.email_id, r.job_id, "split"))
+
+# ------------------------------------------------------------------ sesli asistan
+SPEECH_FILE = Path(__file__).resolve().parent.parent / "results" / "assistant" / "demo_speech.json"
+if ss.voice_on and ss.pending_speech:
+    speech = json.loads(SPEECH_FILE.read_text(encoding="utf-8")) if SPEECH_FILE.exists() else {}
+    rec = speech.get(ss.pending_speech)
+    if rec:
+        from gip.assistant.voice import cached
+        audio = cached(rec["text"])
+        ss.last_speech = {"text": rec["text"], "audio": str(audio) if audio else None, "source": rec.get("source"),
+                          "kind": ss.pending_speech, "fresh": True}
+    else:
+        ss.last_speech = {"text": "Konuşma metni henüz üretilmedi: python scripts/assistant_demo.py", "audio": None,
+                          "source": None, "kind": ss.pending_speech, "fresh": True}
+    ss.pending_speech = None
+if ss.voice_on and ss.last_speech:
+    ls_ = ss.last_speech
+    who_ = "Sabah özeti" if ls_["kind"] == "sabah_ozeti" else "Yeni e-posta"
+    note = "" if ls_["audio"] else " · ses dosyası yok"
+    st.markdown(f'<div class="speech" lang="tr"><div class="speech-h">🎙️ Asistan · {who_}'
+                f'<span class="ai">Yapay zekâ sesi{note}</span></div>{esc(ls_["text"])}</div>', unsafe_allow_html=True)
+    if ls_["audio"] and ls_.get("fresh"):
+        with st.container(key="voice_audio"):
+            st.audio(ls_["audio"], autoplay=True)
+    ls_["fresh"] = False
 
 ss.flash = False

@@ -1,0 +1,7 @@
+-r requirements.txt
+-r requirements-bilge.txt
+fastapi>=0.115
+pydantic>=2
+uvicorn
+httpx
+tzdata

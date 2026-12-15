@@ -8,3 +8,20 @@ _aktarim/
 # Gerçek BİLGE vektörleri repoya girer (analiz GPU'suz yeniden üretilebilsin)
 *.npz
 !results/embeddings/*.npz
+results/.pytest_tmp/
+results/logs/
+# Yerel posta, ses ve yayın dosyaları
+paylasim/
+*.wav
+*.mp3
+*.m4a
+*.mp4
+*.eml
+*.mbox
+*.log
+.env.*
+.streamlit/secrets.toml
+credentials*.json
+token.json
+reference.txt
+results/assistant/
