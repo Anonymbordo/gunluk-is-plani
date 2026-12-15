@@ -1,6 +1,11 @@
 # Günlük İş Planı
 
-**[BİLGE nasıl çalışıyor? · 8 sayfalık görsel rehber](docs/BILGE_Karusel.pdf)**  ·  **[Teknik rapor · 10 sayfa](docs/BILGE_Teknik_Rapor.pdf)**
+## BİLGE rehberi ve teknik rapor
+
+| Görsel rehber · 8 sayfa | Teknik rapor · 10 sayfa |
+| :---: | :---: |
+| [<img src="docs/figures/BILGE_Karusel.png" alt="Görsel rehberin kapağı" height="300">](docs/BILGE_Karusel.pdf) | [<img src="docs/figures/BILGE_Teknik_Rapor.png" alt="Teknik rapordan katman analizi ve ROC-AUC grafiği" height="300">](docs/BILGE_Teknik_Rapor.pdf) |
+| **[PDF’yi aç](docs/BILGE_Karusel.pdf)** · [PDF’yi indir](https://github.com/Anonymbordo/gunluk-is-plani/raw/refs/heads/main/docs/BILGE_Karusel.pdf) | **[PDF’yi aç](docs/BILGE_Teknik_Rapor.pdf)** · [PDF’yi indir](https://github.com/Anonymbordo/gunluk-is-plani/raw/refs/heads/main/docs/BILGE_Teknik_Rapor.pdf) |
 
 Gmail’e “Saat Güncelleme” başlıklı bir mesaj geldiğinde hangi teklif kartı değişmeli? Bu projede [TÜBİTAK BİLGEM’in Bilge-embedding-1B modeli](https://huggingface.co/BILGEM-AI/Bilge-embedding-1B) mesajların anlam yakınlığını ölçüyor. Uygulama referansları ayrıca kontrol ediyor ve güncellenen saati kaynak e-postayla birlikte gösteriyor.
 
